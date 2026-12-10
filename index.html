@@ -642,6 +642,13 @@ body:has(.np:not([hidden])) .stage-wrap{padding-bottom:120px}
 .nav nav{gap:8px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.pcard{display:flex;flex-direction:column;gap:4px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--brass);transform:translateY(-2px)}
+.pcard .who{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.pcard b{font:400 22px/1.2 var(--display)}.pcard .what{color:var(--quiet);font-size:15px}.pcard .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--wine)}
+.also{margin-top:16px;color:var(--quiet);text-align:center}
 .feat{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
 .feat h3{margin:0 0 6px;font:400 22px var(--display)}.feat p{margin:0;color:var(--quiet);font-size:15px}
 footer{border-top:1px solid var(--line);padding:28px max(4vw,14px);color:var(--quiet);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
@@ -654,15 +661,15 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
 <div id="home-view">
 <header class="nav">
   <a class="brand" href="#home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDU0IDQwIj4KICA8cmVjdCB4PSIxIiB5PSIyNiIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIHJ4PSIxIiBmaWxsPSIjNDQ0Ii8+CiAgPHJlY3QgeD0iNyIgeT0iMjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iIzVhNWE1YSIvPgogIDxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjQiIGhlaWdodD0iMjQiIHJ4PSIxIiBmaWxsPSIjNmU2ZTZlIi8+CiAgPHJlY3QgeD0iMTkiIHk9IjgiIHdpZHRoPSI0IiBoZWlnaHQ9IjMwIiByeD0iMSIgZmlsbD0iI2EzMzI0YSIvPgogIDxyZWN0IHg9IjI1IiB5PSIxIiB3aWR0aD0iNCIgaGVpZ2h0PSIzNyIgcng9IjEiIGZpbGw9IiM4MDAwMjAiLz4KICA8cmVjdCB4PSIzMSIgeT0iOCIgd2lkdGg9IjQiIGhlaWdodD0iMzAiIHJ4PSIxIiBmaWxsPSIjYTMzMjRhIi8+CiAgPHJlY3QgeD0iMzciIHk9IjE0IiB3aWR0aD0iNCIgaGVpZ2h0PSIyNCIgcng9IjEiIGZpbGw9IiM2ZTZlNmUiLz4KICA8cmVjdCB4PSI0MyIgeT0iMjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE4IiByeD0iMSIgZmlsbD0iIzVhNWE1YSIvPgogIDxyZWN0IHg9IjQ5IiB5PSIyNiIgd2lkdGg9IjQiIGhlaWdodD0iMTIiIHJ4PSIxIiBmaWxsPSIjNDQ0Ii8+Cjwvc3ZnPg==" alt="" width="34" height="26"><span class="wm">D<em>·</em>MIX</span><span class="tagline">Do it yourself</span></a>
-  <nav><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#features">Features</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="#lab">ML Lab</a><button class="mode-btn" type="button" aria-label="Switch to bright mode" title="Switch to bright mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="btn main" href="#studio">Open the studio</a></nav>
+  <nav><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#for-you">For you</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="#lab">ML Lab</a><button class="mode-btn" type="button" aria-label="Switch to bright mode" title="Switch to bright mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="btn main" href="#studio">Open the studio</a></nav>
 </header>
 
 <section class="hero">
   <div class="copy">
     <p class="kicker">D·MIX — Do it yourself</p>
     <h1>Drop two songs.<br><em>Feel them lock.</em></h1>
-    <p>D·MIX finds the beat, matches the tempo and hands you the lows, mids and highs. Free music, right in your browser.</p>
-    <div class="cta"><a class="btn main big" href="#studio">Start mixing, it's free</a><a class="btn big" href="#how">See how it works</a></div>
+    <p>D·MIX matches the beat for you. Free, legal music, right in your browser.</p>
+    <div class="cta"><a class="btn main big" href="#studio">Start mixing, it's free</a><a class="btn big" href="#for-you">What it does for you</a></div>
   </div>
   <div class="wall" id="wall" aria-hidden="true">
     <div class="chip c1">Deck A · detected<b>124.0 BPM</b></div>
@@ -672,37 +679,35 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
 
 <section class="sec" id="how">
   <div class="wrap">
-    <h2>From two tracks to your mix in a minute</h2>
-    <p class="lead">No DJ course, no expensive gear. D·MIX does the counting so you can do the feeling.</p>
+    <h2>Your mix in three taps</h2>
     <div class="grid3">
-      <div class="step"><div class="n">1</div><h3>Pick your songs</h3><p>Tap a story, choose from the D·MIX songs, or drop in your own file. BPM is detected the moment a song loads.</p></div>
-      <div class="step"><div class="n">2</div><h3>Sync and shape</h3><p>One tap matches the tempo and lines up the beat. Then boost the bass, soften the vocals or brighten the highs.</p></div>
-      <div class="step"><div class="n">3</div><h3>Save, swap, share</h3><p>Every mix stays editable in your library. Swap a song next week, record it again and download it with the artist credits included.</p></div>
+      <div class="step"><div class="n">1</div><h3>Pick</h3><p>A genre, a story or your own song.</p></div>
+      <div class="step"><div class="n">2</div><h3>Sync</h3><p>One tap matches the beat. Shape the bass, mids and highs.</p></div>
+      <div class="step"><div class="n">3</div><h3>Keep</h3><p>Save the mix, loop your favourite moment, download it with credits.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="features">
+<section class="sec alt" id="for-you">
   <div class="wrap">
-    <h2>What you can enjoy in D·MIX</h2>
-    <p class="lead">Everything you need to make your own mix, nothing you don't.</p>
-    <div class="feats"><div class="feat sigf"><h3>Listen what moves you</h3><p>Hear something you love, like the bars right after a drop? Tap ♥ and keep it. Loop it, cut it out as its own clip or download it.</p></div><div class="feat sigf"><h3>Add your own songs</h3><p>Drag songs from your computer anywhere onto D·MIX. They are checked, their tempo and genre found, and the first one is ready on a deck.</p></div><div class="feat sigf"><h3>Mix for me</h3><p>Pick one of 15 genres and press play. D·MIX picks the songs and blends them by itself, again and again.</p></div><div class="feat sigf"><h3>Know it</h3><p>Drop in any song and see what is inside: tempo, key, genre, the map of the song, the drum pattern, the instruments and the lyrics.</p></div><div class="feat sigf"><h3>Live art with Genre Match</h3><p>Your mix painted live in watercolor, ink, graffiti, pixel art or glitch. Each genre gets its own art, and the crossfader blends the two.</p></div><div class="feat"><h3>Stories</h3><p>Six moods, from Sunrise to Night Drive. One tap plays two songs that belong together, with their own colours.</p></div><div class="feat"><h3>Auto Blend</h3><p>One tap moves from one song to the next in perfect time, with a smooth bass swap like a real DJ.</p></div><div class="feat"><h3>Surprise me</h3><p>Not sure what comes next? D·MIX picks a song that fits the tempo of the one playing.</p></div><div class="feat"><h3>See Blend</h3><p>Watch your music: spectrum, waves, water and smoke, moving with the beat. When the bass drops, the screen drops with it.</p></div><div class="feat sigf"><h3><span class="spark">✦</span> Signature visuals <b class="pro-tag">PRO</b></h3><p>Vinyl, Blend DNA, Skyline and Kaleido show both songs at once: two spinning records, two strands of one helix, the D·MIX logo as a living skyline.</p></div><div class="feat"><h3>Four ways to mix</h3><p>Play for the simplest start, DJ for every control, See Blend for visuals, Together for both at once.</p></div><div class="feat"><h3>Playlists and Auto DJ</h3><p>Line up your songs and let Auto DJ bring in the next one after every blend.</p></div><div class="feat"><h3>Your library</h3><p>Every mix is saved with its songs, tempo and sound, ready to open, change and record again.</p></div><div class="feat"><h3>ML Lab</h3><p>D·MIX learns music styles from rhythm and sound, predicts the style of any song and suggests what to play next.</p></div><div class="feat"><h3>Day and night</h3><p>A warm ivory day mode and a deep night mode. D·MIX remembers which one you like.</p></div></div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <h2>Made for people who just want to mix</h2>
-    <p class="lead">From your first mix to your hundredth class playlist.</p>
-    <div class="made"><span>Bedroom DJs</span><span>Content creators</span><span>Music students</span><span>Party hosts</span><span>Independent artists</span><span>Fitness coaches</span></div>
+    <h2>Made for you</h2>
+    <div class="pcards">
+      <a class="pcard" href="#studio"><span class="who">Bedroom DJ</span><b>Smooth transitions, no pro gear</b><span class="what">Sync and a 3-band EQ</span><span class="go">Open the studio →</span></a>
+      <a class="pcard" href="#studio"><span class="who">Party host</span><b>Music that keeps going by itself</b><span class="what">Mix for me: pick a genre, press play</span><span class="go">Start a party mix →</span></a>
+      <a class="pcard" href="#search-sec"><span class="who">Content creator</span><b>Legal music for videos</b><span class="what">Creative Commons songs, credits included</span><span class="go">Find music →</span></a>
+      <a class="pcard" href="#know"><span class="who">Music student</span><b>See how a song is built</b><span class="what">Know it: tempo, key, drums, instruments</span><span class="go">Explain a song →</span></a>
+      <a class="pcard" href="#search-sec"><span class="who">Independent artist</span><b>Get your songs remixed</b><span class="what">Drag your songs in, credited in every mix</span><span class="go">Add your songs →</span></a>
+      <a class="pcard" href="#playlists"><span class="who">Fitness coach</span><b>One steady tempo for a whole class</b><span class="what">Playlists with Auto DJ</span><span class="go">Build a playlist →</span></a>
+    </div>
+    <p class="also">Also inside: live art visuals · ♥ save your favourite moments · ML Lab · day and night mode</p>
   </div>
 </section>
 
 <section class="sec" id="ml">
   <div class="wrap mlgrid">
     <div>
-      <h2>Machine learning, built in</h2>
-      <p class="lead">D·MIX listens to every song: it measures tempo, brightness and the balance of lows, mids and highs, then predicts the style and suggests what to play next. Run the experiment yourself in the ML Lab and export the results.</p>
+      <h2>Machine learning inside</h2>
+      <p class="lead">D·MIX hears the tempo and style of every song and suggests what to play next.</p>
       <a class="btn main big" href="#lab">Open the ML Lab</a>
     </div>
     <div class="mlcard" aria-hidden="true">
@@ -716,14 +721,14 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
 
 <section class="sec alt" id="pricing">
   <div class="wrap">
-    <h2>Free to mix. Pro when you want your signature.</h2>
-    <p class="lead">You pay for features and quality, never for the music.</p>
+    <h2>Free to mix. Pro for your signature.</h2>
+    <p class="lead">You pay for features, never for the music.</p>
     <div class="price3">
-      <div class="plan"><h3>Free</h3><div class="p">€0 <small>forever</small></div><ul><li>Two decks, BPM sync, 3-band EQ and effects</li><li>Auto Blend, Stories, Surprise me</li><li>10 visual styles incl. Genre Match, 8 palettes</li><li>Mix for me and Know it</li><li>Record up to 60 seconds</li><li>3 playlists and the ML Lab</li></ul><a class="btn" href="#studio">Start mixing free</a></div>
-      <div class="plan pro"><span class="ribbon">Most popular</span><h3>Pro</h3><div class="p">€4.99 <small>/ month · or €39.99 / year</small></div><ul><li><b>4 signature visuals</b> you only find in D·MIX</li><li>Velvet and Gold palettes, no watermark</li><li>Record with no time limit, lossless WAV</li><li>Unlimited playlists</li><li>First access to MP3 export and stems</li></ul><a class="btn gold" href="#pro">Try Pro free for 7 days</a></div>
-      <div class="plan"><h3>Student</h3><div class="p">€2.99 <small>/ month</small></div><ul><li>Everything in Pro</li><li>With a university e-mail</li><li>Made for music classes and projects</li></ul><a class="btn" href="#pro">Start student trial</a></div>
+      <div class="plan"><h3>Free</h3><div class="p">€0 <small>forever</small></div><ul><li>Sync, EQ, Mix for me, Know it</li><li>10 visual styles</li><li>60-second recordings</li><li>3 playlists</li></ul><a class="btn" href="#studio">Start mixing free</a></div>
+      <div class="plan pro"><span class="ribbon">Most popular</span><h3>Pro</h3><div class="p">€4.99 <small>/ month</small></div><ul><li>4 signature visuals, no watermark</li><li>Unlimited recording, WAV</li><li>Unlimited playlists</li><li>First access to MP3 and stems</li></ul><a class="btn gold" href="#pro">Try Pro free for 7 days</a></div>
+      <div class="plan"><h3>Student</h3><div class="p">€2.99 <small>/ month</small></div><ul><li>Everything in Pro</li><li>With a university e-mail</li></ul><a class="btn" href="#pro">Start student trial</a></div>
     </div>
-    <p class="small" style="margin-top:14px">Prices are a proposal for this university project. The trial in this prototype takes no payment.</p>
+    <p class="small" style="margin-top:14px">University prototype: the trial takes no payment.</p>
   </div>
 </section>
 
@@ -770,11 +775,11 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
   <div class="screen-stage" id="stage" data-screen="play">
     <section class="scr scr-stories" aria-label="Stories">
       <div class="easy" id="easy">
-        <div class="easy-h"><h2>Mix for me</h2><p>Pick a genre and press play. D·MIX plays it and blends into a new song by itself, again and again. You just listen, or move the Blend slider.</p></div>
+        <div class="easy-h"><h2>Mix for me</h2><p>Pick a genre, press play. D·MIX keeps blending in new songs.</p></div>
         <div class="gchips" id="easy-genres" role="group" aria-label="Genre for Mix for me"></div>
         <div class="easy-row"><button class="btn main easy-go" id="easy-go" type="button">▶ Mix for me</button><button class="btn" id="easy-next" type="button" hidden>Next song now</button><span class="small" id="easy-now" aria-live="polite"></span></div>
       </div>
-      <div class="stories-h"><h2>Pick a story</h2><p>Each story is two songs that belong together, with its own colours and visuals. One tap and it plays.</p></div>
+      <div class="stories-h"><h2>Pick a story</h2><p>Two songs that belong together. One tap.</p></div>
       <div class="stories" id="stories"></div>
     </section>
 
@@ -877,7 +882,7 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
       </div>
       <button class="btn sm vis-fs" id="vis-fs" type="button">Full screen</button>
     </div>
-    <p class="small">The visuals follow what you hear: bass, mids and highs drive the shapes, and every beat of the leading deck makes a pulse, so they move in time with the BPM. Pick any colour palette, or <b>Cycle</b> to change colours with the music every 8 bars. Keys: <kbd>V</kbd> next style, <kbd>C</kbd> next colours, <kbd>F</kbd> full screen.</p>
+    <p class="small">Moves with the bass, mids, highs and every beat. Keys: <kbd>V</kbd> style, <kbd>C</kbd> colours, <kbd>F</kbd> full screen.</p>
 </section>
     </div>
   </div>
@@ -905,7 +910,7 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
   <div class="drawer-body">
       <section class="dpanel" data-panel="music" id="search-sec" aria-label="Search music" hidden>
   <div class="card">
-    <button class="addzone" type="button" data-add-songs><b>+ Add your own songs</b><span>Tap to choose files, or drag songs onto D·MIX anywhere. MP3, WAV, M4A, OGG, FLAC.</span></button>
+    <button class="addzone" type="button" data-add-songs><b>+ Add your own songs</b><span>Choose files, or drag songs anywhere onto D·MIX.</span></button>
     <div class="dh"><h2>Search music</h2><span class="small" id="search-meta"></span></div>
     <form class="search" id="search" role="search"><input type="search" id="q" placeholder="Songs, artists, styles or a BPM, e.g. “house 124”" aria-label="Search music"><button class="btn main">Search</button></form>
     <div class="filters">
@@ -939,7 +944,7 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
       <section class="dpanel" data-panel="library" id="library" aria-label="My remix library" hidden>
   <div class="card moments-card">
     <div class="dh"><h2>Listen what moves you</h2><span class="small" id="moments-count"></span></div>
-    <p class="small">Hear something you love? Tap <b>♥ Save this moment</b> and D·MIX keeps it. Loop it, cut it out as its own clip, or download it.</p>
+    <p class="small">Tap <b>♥</b> while a song plays to keep the moment. Loop it, cut it or download it.</p>
     <div id="moments"></div>
   </div>
   <div class="card">
@@ -949,14 +954,14 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
       <input type="text" id="mix-name" placeholder="Name your mix, e.g. Friday Warm-up" style="flex:1 1 240px" maxlength="60">
       <button class="btn main" id="save-mix">Save mix</button>
     </div>
-    <p class="small">A saved mix keeps its songs, tempo, EQ, volume and crossfader. Open it, load a different song on a deck to swap it, and save again. Saved in the DMIX database (data/dmix.db).</p>
+    <p class="small">Every mix keeps all its settings. Open it, swap a song, save again.</p>
     <div class="list" id="list"></div>
   </div>
       </section>
       <section class="dpanel" data-panel="know" id="know" aria-label="Know it" hidden>
   <div class="card">
     <div class="dh"><h2>Know it</h2><span class="small">What is inside a song</span></div>
-    <p class="small">Tempo, key, genre, the map of the song, the drum pattern, the instruments and the lyrics.</p>
+    <p class="small">Drop a song and see what's inside.</p>
     <label class="k-drop" id="k-drop"><input type="file" id="k-file" accept="audio/*" hidden><b>Drop a song here</b><span>or tap to choose an MP3, WAV, M4A or OGG file</span></label>
     <div class="row k-decks"><button class="btn sm" id="k-deck-a" type="button">Explain the song on deck A</button><button class="btn sm" id="k-deck-b" type="button">Explain the song on deck B</button></div>
     <div class="progress" id="k-prog" hidden><i></i></div>
@@ -990,7 +995,7 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
       <figure><figcaption>Most useful features <span>accuracy lost when a feature is scrambled</span></figcaption><div id="lab-imp"><p class="empty">–</p></div></figure>
     </div>
     <h3>Try the model on your decks</h3>
-    <p class="small">Load any song on a deck, including your own MP3, and the model predicts its style and recommends what to play next.</p>
+    <p class="small">Predicts the style of any song and suggests what to play next.</p>
     <div class="row"><button class="btn" id="lab-a">Analyse Deck A</button><button class="btn" id="lab-b">Analyse Deck B</button></div>
     <div id="lab-pred" class="lab-pred"></div>
     <h3>Experiment history</h3>
@@ -2356,7 +2361,7 @@ function renderMoments() {
         <button class="btn sm" data-act="clip" type="button">✂ Cut as a clip</button>${true ? '<button class="btn sm" data-act="dl" type="button">⬇ Download</button>' : ''}
       </div>
       <div class="mo-row mo-len"><span class="small">Length</span>${[4, 8, 16].map((b) => `<button class="chip${m.bars === b ? ' on' : ''}" data-act="len" data-b="${b}" type="button">${b} bars</button>`).join('')}<span class="small">Move</span><button class="chip" data-act="nudge" data-n="-1" type="button" aria-label="One bar earlier">‹ 1 bar</button><button class="chip" data-act="nudge" data-n="1" type="button" aria-label="One bar later">1 bar ›</button></div>
-    </div>`).join('') : '<p class="small mo-empty">Nothing saved yet. While a song plays, tap <b>♥ Save this moment</b> (or press H) and D·MIX keeps the next 8 bars. After a drop, D·MIX offers to keep it for you.</p>';
+    </div>`).join('') : '<p class="small mo-empty">Nothing saved yet. Tap <b>♥</b> (or H) while a song plays.</p>';
 }
 $('moments').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-act]'), card = e.target.closest('[data-m]'); if (!b || !card) return;
@@ -2502,14 +2507,11 @@ $('easy-next').addEventListener('click', () => { if (easy && !blendJob) easyNext
 
 /* ---------- first-time tour ---------- */
 const TOUR = [
-  { sel: '#easy', t: 'The easiest way', p: 'Pick a genre and press Mix for me. D·MIX plays and blends songs by itself. Nothing else to learn.' },
-  { sel: '.pmid .heart', t: 'Keep what moves you', p: 'Love the part that is playing, like the bars after a drop? Tap the heart. Loop it, cut it or download it from your Library.' },
-  { sel: '#stories', t: 'Or start with a story', p: 'Each story plays two songs that belong together, with its own colours. Tap one and it starts.' },
-  { sel: '#pa-card', t: 'Your two songs', p: 'Song A and song B. Play or pause them here, or tap Choose song to pick another.' },
-  { sel: '#p-xf', t: 'Blend', p: 'Slide from A to B. D·MIX keeps both songs on the same beat for you.' },
-  { sel: '#p-auto', t: 'Let D·MIX do it', p: 'Auto Blend makes a smooth transition for you. Surprise me finds a song that fits.' },
-  { sel: '#screens', t: 'More ways to mix', p: 'DJ for every control, See Blend for the visuals, Together for both at once.' },
-  { sel: '.topright', t: 'Everything else', p: 'Music, playlists, your library and the ML Lab open in a side drawer. Tap ? any time to see this tour again.' },
+  { sel: '#easy', t: 'Easiest start', p: 'Pick a genre, press Mix for me. That is all.' },
+  { sel: '#pa-card', t: 'Your two songs', p: 'Play, pause or choose another song here.' },
+  { sel: '#p-xf', t: 'Blend', p: 'Slide from A to B. The beat stays in sync.' },
+  { sel: '.pmid .heart', t: 'Keep a moment', p: 'Love what you hear? Tap ♥.' },
+  { sel: '.topright', t: 'Everything else', p: 'Music, playlists, Know it and your library open here. Tap ? to see this again.' },
 ];
 let tourI = 0;
 function placeTour() {
