@@ -1,0 +1,52 @@
+# DMIX: code lives in this folder (VS Code), data lives in Docker volumes.
+#
+#   docker compose up --build                         start DMIX  -> http://localhost:3000
+#   docker compose --profile dataset run --rm dataset download the free-music dataset
+#   docker compose --profile tools up -d db-viewer     browse the database -> http://localhost:8080
+#   docker compose down                                stop (your data stays in the volumes)
+
+services:
+  # The app: web pages, API, audio proxy
+  dmix:
+    build: .
+    container_name: dmix
+    ports:
+      - "3000:3000"
+    environment:
+      - JAMENDO_CLIENT_ID=${JAMENDO_CLIENT_ID:-}   # read from your .env file
+      - PORT=3000
+      - DB_PATH=/app/data/dmix.db
+    volumes:
+      - dmix-music:/app/music
+      - dmix-db:/app/data
+    restart: unless-stopped
+
+  # The dataset: downloads free CC songs into the music volume and the database
+  dataset:
+    build:
+      context: .
+      dockerfile: docker/dataset.Dockerfile
+    profiles: ["dataset"]
+    environment:
+      - JAMENDO_CLIENT_ID=${JAMENDO_CLIENT_ID:-}
+      - DB_PATH=/app/data/dmix.db
+    volumes:
+      - dmix-music:/app/music
+      - dmix-db:/app/data
+
+  # Optional: look inside the database in your browser
+  db-viewer:
+    image: coleifer/sqlite-web
+    profiles: ["tools"]
+    ports:
+      - "8080:8080"
+    environment:
+      - SQLITE_DATABASE=dmix.db
+    volumes:
+      - dmix-db:/data
+
+volumes:
+  dmix-music:
+    name: dmix-music   # the songs (mp3) + credits.json
+  dmix-db:
+    name: dmix-db      # the database file dmix.db

@@ -1,0 +1,26 @@
+{
+  "name": "dmix",
+  "version": "1.0.0",
+  "description": "D\u00b7MIX: remix free Creative Commons music in the browser (IU UX/UI portfolio project)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/server.js",
+    "fetch-music": "node --disable-warning=ExperimentalWarning scripts/fetch-music.js",
+    "check": "node --check server/server.js && node --check server/sources.js && node --check server/db.js && node --check scripts/fetch-music.js && node --check public/js/studio.js && node --check public/js/lab.js && node --check public/js/visuals.js && node --check public/js/knowit.js && bash -n restart-dmix.sh",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:dataset": "docker compose --profile dataset run --rm dataset",
+    "docker:db-viewer": "docker compose --profile tools up -d db-viewer",
+    "docker:backup": "mkdir -p backups && docker run --rm -v dmix-db:/data -v dmix-music:/music -v \"$PWD/backups\":/backup alpine tar czf /backup/dmix-data-$(date +%Y%m%d-%H%M).tgz /data /music",
+    "docker:logs": "docker compose logs -f dmix",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "restart": "bash restart-dmix.sh"
+  },
+  "license": "MIT",
+  "author": "Taha Izhar"
+}

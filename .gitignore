@@ -1,0 +1,10 @@
+node_modules/
+.env
+music/*
+!music/README.txt
+data/*
+!data/README.txt
+backups/
+.DS_Store
+*.zip
+submission/

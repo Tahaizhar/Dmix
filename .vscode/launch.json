@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run DMIX server",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/server.js",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "runtimeArgs": [
+        "--disable-warning=ExperimentalWarning"
+      ]
+    },
+    {
+      "name": "Fetch free music",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/fetch-music.js",
+      "args": [
+        "--count",
+        "8",
+        "--q",
+        "electronic"
+      ],
+      "console": "integratedTerminal",
+      "runtimeArgs": [
+        "--disable-warning=ExperimentalWarning"
+      ]
+    }
+  ]
+}

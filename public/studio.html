@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('dmix-mode')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.mode='dark'}document.documentElement.dataset.ui='dj'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D·MIX Studio</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/dmix.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="D·MIX home"><img src="/logo.svg" alt="" width="40" height="30"><span class="wm">D<em>·</em>MIX</span><span class="tagline">Do it yourself</span></a>
+  <nav class="screens" id="screens" role="tablist" aria-label="Screens">
+    <button type="button" role="tab" data-screen="play" aria-selected="true">Play</button>
+    <button type="button" role="tab" data-screen="dj" aria-selected="false">DJ</button>
+    <button type="button" role="tab" data-screen="blend" aria-selected="false">See Blend</button>
+    <button type="button" role="tab" data-screen="together" aria-selected="false">Together</button>
+    <i class="screens-ind" aria-hidden="true"></i>
+  </nav>
+  <div class="topright">
+    <button class="snav" type="button" data-drawer="music">Music</button><button class="snav" type="button" data-drawer="playlists">Playlists</button><button class="snav" type="button" data-drawer="library">Library</button><button class="snav" type="button" data-drawer="know">Know it</button><button class="snav" type="button" data-drawer="lab">ML Lab</button>
+    <button class="addsongs" type="button" data-add-songs title="Add your own songs (or drop them anywhere)"><span aria-hidden="true">+</span> Add songs</button>
+    <button class="gopro" id="pro-btn" type="button" aria-haspopup="dialog"><span class="spark">✦</span> Go Pro</button>
+    <button class="mode-btn help-btn" id="help-btn" type="button" aria-label="Show the tour" title="Show the tour">?</button>
+    <button class="mode-btn" type="button" aria-label="Switch to day mode" title="Switch to day mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+  <span id="api-state" hidden></span><span id="ui-seg" hidden></span>
+</header>
+
+<main class="band stage-wrap">
+  <div class="screenbar">
+    <button class="arrow" id="scr-prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <p id="status" role="status">Pick a story, or choose two songs and press play.</p>
+    <button class="arrow" id="scr-next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="rec-out" class="row recout" hidden>
+    <audio id="rec-audio" controls></audio>
+    <button class="btn sm" id="save-wav">Download WAV</button>
+    <button class="btn sm" id="save-webm">Download WEBM</button>
+    <button class="btn sm" id="save-credits">Credits (.txt)</button>
+  </div>
+
+  <div class="screen-stage" id="stage" data-screen="play">
+    <section class="scr scr-stories" aria-label="Stories">
+      <div class="easy" id="easy">
+        <div class="easy-h"><h2>Mix for me</h2><p>Pick a genre and press play. D·MIX plays it and blends into a new song by itself, again and again. You just listen, or move the Blend slider.</p></div>
+        <div class="gchips" id="easy-genres" role="group" aria-label="Genre for Mix for me"></div>
+        <div class="easy-row"><button class="btn main easy-go" id="easy-go" type="button">▶ Mix for me</button><button class="btn" id="easy-next" type="button" hidden>Next song now</button><span class="small" id="easy-now" aria-live="polite"></span></div>
+      </div>
+      <div class="stories-h"><h2>Pick a story</h2><p>Each story is two songs that belong together, with its own colours and visuals. One tap and it plays.</p></div>
+      <div class="stories" id="stories"></div>
+    </section>
+
+    <section class="scr scr-play" aria-label="Play">
+    <article class="pcard" id="pa-card" aria-label="Song A">
+      <div class="pvw"><canvas class="pvinyl" id="a-pvinyl" aria-hidden="true"></canvas><span class="pdeck">A</span></div>
+      <div class="pinfo"><h3 id="pa-title">Pick a song</h3><p id="pa-sub">Tap “Choose song” or a story above</p></div>
+      <div class="pbtns"><button class="pplay" id="pa-play" type="button" aria-label="Play or pause song A" disabled><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="btn" id="pa-pick" type="button">Choose song</button></div>
+      <div class="kills" role="group" aria-label="Sound of song A"><button type="button" data-kill="low" data-deck="0" aria-pressed="false">Bass</button><button type="button" data-kill="mid" data-deck="0" aria-pressed="false">Voice</button><button type="button" data-kill="high" data-deck="0" aria-pressed="false">Sparkle</button></div>
+    </article>
+    <div class="pmid">
+      <div class="pbpm"><b id="p-bpm" class="num">–</b><span id="p-sync">beats per minute</span></div>
+      <label for="p-xf" class="pblend-l">Blend</label>
+      <input type="range" id="p-xf" class="bigblend" min="0" max="100" value="50">
+      <div class="ends"><span>A</span><span>B</span></div>
+      <div class="row pmid-btns"><button class="btn main" id="p-auto" type="button">Auto Blend</button><button class="btn" id="p-surprise" type="button">Surprise me</button></div>
+      <button class="btn heart" type="button" title="Keep the next 8 bars (H)">♥ Save this moment</button>
+      <div class="row pmid-btns"><button class="btn sm" id="p-rec" type="button">Record</button><button class="btn sm" id="p-see" type="button">See Blend</button></div>
+    </div>
+    <article class="pcard" id="pb-card" aria-label="Song B">
+      <div class="pvw"><canvas class="pvinyl" id="b-pvinyl" aria-hidden="true"></canvas><span class="pdeck">B</span></div>
+      <div class="pinfo"><h3 id="pb-title">Pick a song</h3><p id="pb-sub">Tap “Choose song” or a story above</p></div>
+      <div class="pbtns"><button class="pplay" id="pb-play" type="button" aria-label="Play or pause song B" disabled><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><button class="btn" id="pb-pick" type="button">Choose song</button></div>
+      <div class="kills" role="group" aria-label="Sound of song B"><button type="button" data-kill="low" data-deck="1" aria-pressed="false">Bass</button><button type="button" data-kill="mid" data-deck="1" aria-pressed="false">Voice</button><button type="button" data-kill="high" data-deck="1" aria-pressed="false">Sparkle</button></div>
+    </article>
+    </section>
+
+    <section class="scr scr-dj" aria-label="DJ">
+      <div class="studio">
+        <div id="deck-a"></div>
+    <section class="card mixer" aria-label="Mixer">
+      <div class="dh"><h2>Mixer</h2><span class="small">Best blend score <b id="best" class="num">0</b></span></div>
+      <div class="phase-w"><canvas id="phase" aria-label="Beat phase of both decks"></canvas><span id="phase-o" class="small">Play both decks</span></div>
+      <canvas id="spec" aria-label="Live frequency spectrum"></canvas>
+      <div class="meters">
+        <div class="m">Low<div><i id="m-low"></i></div></div>
+        <div class="m">Mid<div><i id="m-mid"></i></div></div>
+        <div class="m">High<div><i id="m-high"></i></div></div>
+      </div>
+      <div class="channels">
+        <div class="ch"><div class="vu"><i id="a-meter"></i></div><input type="range" class="vfader" id="a-vol" min="0" max="100" value="100" aria-label="Deck A volume"><span>A <output id="a-vol-o">100%</output></span></div>
+        <div class="ch"><input type="range" class="vfader" id="b-vol" min="0" max="100" value="100" aria-label="Deck B volume"><div class="vu"><i id="b-meter"></i></div><span>B <output id="b-vol-o">100%</output></span></div>
+      </div>
+      <div class="xf ctl">
+        <label for="xf"><span>Blend</span> <output id="xf-o">Center</output></label>
+        <input type="range" id="xf" min="0" max="100" value="50">
+        <div class="ends"><span>Deck A</span><span>Deck B</span></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="autosync" checked> Keep new songs in time (auto-sync)</label>
+      <div class="row"><button class="btn rec" id="rec">Record mix</button><button class="btn" id="see-blend">See Blend</button><button class="btn" id="dj-auto" type="button">Auto Blend</button><button class="btn heart" type="button" title="Keep the next 8 bars (H)">♥ Moment</button><span id="rec-t" class="small"></span></div>
+      <button class="btn sm" id="keys-btn" aria-expanded="false" aria-controls="keys">Keyboard shortcuts</button>
+      <div id="keys" class="keys" hidden>
+        <span><kbd>Q</kbd> / <kbd>P</kbd> play A / B</span><span><kbd>A</kbd> / <kbd>L</kbd> sync A / B</span>
+        <span><kbd>1</kbd>–<kbd>4</kbd> hot cues A</span><span><kbd>7</kbd>–<kbd>0</kbd> hot cues B</span>
+        <span><kbd>Z</kbd> / <kbd>M</kbd> echo A / B</span><span><kbd>←</kbd> <kbd>→</kbd> crossfader</span>
+      </div>
+    </section>
+        <div id="deck-b"></div>
+      </div>
+    </section>
+
+    <div class="scr scr-vis">
+<section class="card vis-card" aria-label="See Blend" id="visuals">
+    <div class="dh"><h2>See Blend</h2><span class="small" id="vis-now">Play a song to start the visuals</span></div>
+    <div class="vis-groups" id="vis-modes" role="tablist" aria-label="Visual style">
+      <div class="vg"><span class="vg-l">Live art</span><button class="btn sm gm" role="tab" data-vis="genre" aria-selected="false"><span class="spark">✦</span> Genre Match</button><button class="btn sm" role="tab" data-vis="watercolor" aria-selected="false">Watercolor</button><button class="btn sm" role="tab" data-vis="ink" aria-selected="false">Ink</button><button class="btn sm" role="tab" data-vis="graffiti" aria-selected="false">Graffiti</button><button class="btn sm" role="tab" data-vis="pixel" aria-selected="false">Pixel</button><button class="btn sm" role="tab" data-vis="glitch" aria-selected="false">Glitch</button><button class="btn sm sig" role="tab" data-vis="oil" data-pro="1" aria-selected="false">Oil paint <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="glass" data-pro="1" aria-selected="false">Stained glass <b class="pro-tag">PRO</b></button></div>
+      <div class="vg"><span class="vg-l">Classic</span><button class="btn sm" role="tab" data-vis="spectrum" aria-selected="false">Spectrum</button><button class="btn sm" role="tab" data-vis="radial" aria-selected="false">Radial</button><button class="btn sm" role="tab" data-vis="waves" aria-selected="false">Waves</button><button class="btn sm" role="tab" data-vis="water" aria-selected="false">Water</button><button class="btn sm" role="tab" data-vis="smoke" aria-selected="false">Smoke</button></div>
+      <div class="vg"><span class="vg-l">Signature</span><button class="btn sm sig" role="tab" data-vis="vinyl" data-pro="1" aria-selected="false">Vinyl <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="dna" data-pro="1" aria-selected="false">Blend DNA <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="skyline" data-pro="1" aria-selected="false">Skyline <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="kaleido" data-pro="1" aria-selected="false">Kaleido <b class="pro-tag">PRO</b></button></div>
+    </div>
+    <div class="pals" id="vis-pals" role="group" aria-label="Colours"></div>
+    <div class="legend3" id="vis-legend" aria-label="Colour key"><span><i data-band="low"></i>Lows · bass</span><span><i data-band="mid"></i>Mids · voices</span><span><i data-band="high"></i>Highs · sparkle</span></div>
+    <div class="vis-stage" id="vis-stage">
+      <canvas id="vis" aria-label="Music visuals"></canvas>
+      <div class="vis-drop" id="vis-drop" aria-hidden="true">DROP</div>
+      <div class="vis-chip" id="vis-chip" hidden></div>
+      <div class="vis-lock" id="vis-lock" hidden>
+        <div class="vl-card">
+          <p class="vl-k"><span class="spark">✦</span> Signature visual</p>
+          <h3 id="vl-h">Keep watching with Pro</h3>
+          <p id="vl-p">This style only exists in D·MIX. Try every Pro feature free for 7 days.</p>
+          <div class="vl-b"><button class="btn gold" id="vl-trial" type="button">Start 7-day free trial</button><button class="btn" id="vl-plans" type="button">See plans</button></div>
+          <button class="vl-back" id="vl-back" type="button">Back to free styles</button>
+        </div>
+      </div>
+      <div class="vis-hud"><span id="vis-a" class="vis-deck"></span><span class="beatdots" id="vis-beat" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="vis-b" class="vis-deck r"></span></div>
+      <div class="vis-ctl">
+        <button class="vplay" id="va-play" type="button" aria-label="Play or pause A"><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>A</span></button>
+        <input type="range" id="o-xf" min="0" max="100" value="50" aria-label="Blend between A and B">
+        <button class="vplay vauto" id="o-auto" type="button">Auto</button>
+        <button class="vplay" id="vb-play" type="button" aria-label="Play or pause B"><span>B</span><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <i id="vis-xf" hidden></i>
+      </div>
+      <div class="tp vis-tp">
+        <button class="tp-b" type="button" data-tp="back" aria-label="Back 4 bars (Shift + ←)" title="Back 4 bars (Shift + ←)"><svg viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button>
+        <button class="tp-b tp-pp" type="button" data-tp="pp" aria-label="Play (Space)" title="Play / pause (Space)"><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button class="tp-b" type="button" data-tp="fwd" aria-label="Forward 4 bars (Shift + →)" title="Forward 4 bars (Shift + →)"><svg viewBox="0 0 24 24"><path d="M13 6l7 6-7 6zM4 6l7 6-7 6z"/></svg></button>
+        <button class="tp-b" type="button" data-tp="next" aria-label="Next song (N)" title="Blend into the next song (N)"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM16 6h2v12h-2z"/></svg></button>
+        <div class="tp-info"><span class="tp-title">Nothing playing</span><input class="tp-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"><span class="tp-time"></span></div>
+        <button class="tp-b heart" type="button" title="Save this moment (H)" aria-label="Save this moment (H)">♥</button>
+      </div>
+      <button class="btn sm vis-fs" id="vis-fs" type="button">Full screen</button>
+    </div>
+    <p class="small">The visuals follow what you hear: bass, mids and highs drive the shapes, and every beat of the leading deck makes a pulse, so they move in time with the BPM. Pick any colour palette, or <b>Cycle</b> to change colours with the music every 8 bars. Keys: <kbd>V</kbd> next style, <kbd>C</kbd> next colours, <kbd>F</kbd> full screen.</p>
+</section>
+    </div>
+  </div>
+
+  <div class="sheet" id="picker" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="picker-h">
+      <div class="dh"><h2 id="picker-h">Choose a song for <span id="picker-deck">A</span></h2><button class="btn sm" id="picker-x" type="button">Close</button></div>
+      <div class="picker-list" id="picker-list"></div>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Music, playlists, library and ML Lab" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="dtabs" role="tablist">
+      <button type="button" role="tab" data-drawer="music" aria-selected="true">Music</button>
+      <button type="button" role="tab" data-drawer="playlists" aria-selected="false">Playlists</button>
+      <button type="button" role="tab" data-drawer="library" aria-selected="false">Library</button>
+      <button type="button" role="tab" data-drawer="know" aria-selected="false">Know it</button>
+      <button type="button" role="tab" data-drawer="lab" aria-selected="false">ML Lab</button>
+    </div>
+    <button class="arrow" id="drawer-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body">
+      <section class="dpanel" data-panel="music" id="search-sec" aria-label="Search music" hidden>
+  <div class="card">
+    <button class="addzone" type="button" data-add-songs><b>+ Add your own songs</b><span>Tap to choose files, or drag songs onto D·MIX anywhere. MP3, WAV, M4A, OGG, FLAC.</span></button>
+    <div class="dh"><h2>Search music</h2><span class="small" id="search-meta"></span></div>
+    <form class="search" id="search" role="search"><input type="search" id="q" placeholder="Songs, artists, styles or a BPM, e.g. “house 124”" aria-label="Search music"><button class="btn main">Search</button></form>
+    <div class="filters">
+      <div class="tabs" role="tablist" id="src-tabs">
+        <button class="btn sm" role="tab" data-src="all" aria-selected="true">All</button>
+        <button class="btn sm" role="tab" data-src="mine" aria-selected="false">My uploads</button>
+        <button class="btn sm" role="tab" data-src="demo" aria-selected="false">Demo songs</button>
+        <button class="btn sm" role="tab" data-src="db" aria-selected="false">My songs</button>
+        <button class="btn sm" role="tab" data-src="local" aria-selected="false" data-server>Downloaded</button>
+        <button class="btn sm" role="tab" data-src="online" aria-selected="false" data-server>Free online</button>
+      </div>
+      <div class="gchips" id="genre-chips" role="group" aria-label="Genre"></div>
+      <div class="row frow">
+        <select id="f-style" aria-label="Style" hidden></select>
+        <label class="small">BPM <input type="number" id="f-bmin" min="40" max="220" placeholder="min" aria-label="Minimum BPM"> – <input type="number" id="f-bmax" min="40" max="220" placeholder="max" aria-label="Maximum BPM"></label>
+        <select id="f-sort" aria-label="Sort"><option value="rel">Best match</option><option value="bpm">BPM</option><option value="title">Title A–Z</option></select>
+      </div>
+    </div>
+    <div class="list" id="results"></div>
+  </div>
+      </section>
+      <section class="dpanel" data-panel="playlists" id="playlists" aria-label="Playlists" hidden>
+  <div class="card">
+    <div class="dh"><h2>Playlists</h2><span class="small" id="pl-meta"></span></div>
+    <div class="row"><select id="pl-select" aria-label="Playlist" style="flex:1 1 220px"></select><button class="btn" id="pl-new">New</button><button class="btn" id="pl-rename">Rename</button><button class="btn" id="pl-del">Delete</button></div>
+    <form class="row" id="pl-form" hidden><input type="text" id="pl-name" maxlength="60" placeholder="Playlist name, e.g. Saturday warm-up" style="flex:1 1 240px" aria-label="Playlist name"><button class="btn main" id="pl-create">Create</button></form>
+    <ol class="pl" id="pl-list"></ol>
+    <div class="row"><button class="btn main" id="pl-play">Play from the top</button><button class="btn" id="pl-next">Next song</button>
+    <label class="chk"><input type="checkbox" id="autodj" checked> Auto DJ: after each crossfade, load the next song on the free deck</label></div>
+  </div>
+      </section>
+      <section class="dpanel" data-panel="library" id="library" aria-label="My remix library" hidden>
+  <div class="card moments-card">
+    <div class="dh"><h2>Listen what moves you</h2><span class="small" id="moments-count"></span></div>
+    <p class="small">Hear something you love? Tap <b>♥ Save this moment</b> and D·MIX keeps it. Loop it, cut it out as its own clip, or download it.</p>
+    <div id="moments"></div>
+  </div>
+  <div class="card">
+    <div class="dh"><h2>My remix library</h2><span class="small" id="cur-mix">No mix open</span></div>
+    <div class="dbstats"><div><b id="db-mixes" class="num">0</b><span>mixes</span></div><div><b id="db-songs" class="num">0</b><span>songs</span></div><div><b id="db-pls" class="num">0</b><span>playlists</span></div><div><b id="db-exp" class="num">0</b><span>ML experiments</span></div><div><b id="db-mode" class="dbm">Connecting…</b><span>database</span></div></div>
+    <div class="row">
+      <input type="text" id="mix-name" placeholder="Name your mix, e.g. Friday Warm-up" style="flex:1 1 240px" maxlength="60">
+      <button class="btn main" id="save-mix">Save mix</button>
+    </div>
+    <p class="small">A saved mix keeps its songs, tempo, EQ, volume and crossfader. Open it, load a different song on a deck to swap it, and save again. Saved in the DMIX database (data/dmix.db).</p>
+    <div class="list" id="list"></div>
+  </div>
+      </section>
+      <section class="dpanel" data-panel="know" id="know" aria-label="Know it" hidden>
+  <div class="card">
+    <div class="dh"><h2>Know it</h2><span class="small">What is inside a song</span></div>
+    <p class="small">Tempo, key, genre, the map of the song, the drum pattern, the instruments and the lyrics.</p>
+    <label class="k-drop" id="k-drop"><input type="file" id="k-file" accept="audio/*" hidden><b>Drop a song here</b><span>or tap to choose an MP3, WAV, M4A or OGG file</span></label>
+    <div class="row k-decks"><button class="btn sm" id="k-deck-a" type="button">Explain the song on deck A</button><button class="btn sm" id="k-deck-b" type="button">Explain the song on deck B</button></div>
+    <div class="progress" id="k-prog" hidden><i></i></div>
+    <p class="small" id="k-status" aria-live="polite"></p>
+    <div id="k-out"></div>
+  </div>
+      </section>
+      <section class="dpanel" data-panel="lab" id="lab" aria-label="ML Lab" hidden>
+  <div class="card lab">
+    <div class="dh"><h2>ML Lab</h2><span class="small">Music style classifier · BPM detector · song recommender</span></div>
+    <p class="lab-intro">DMIX learns what makes each music style sound the way it does. The experiment builds a labelled dataset of songs, measures 13 audio features in each one (tempo, kicks and hi-hats per beat, melodic movement, brightness, bass/treble balance, loudness…), trains a <b>k-nearest-neighbours</b> classifier and tests it with <b>leave-one-out cross-validation</b>: every song is predicted by a model that never saw it.</p>
+    <div class="row lab-ctl">
+      <label class="small">Songs per style <select id="lab-n"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+      <label class="small">Neighbours k <select id="lab-k"><option>1</option><option selected>3</option><option>5</option><option>7</option></select></label>
+      <label class="small">Noise <select id="lab-noise"><option value="0">None</option><option value="0.004" selected>Light</option><option value="0.012">Heavy</option></select></label>
+      <button class="btn main" id="lab-run">Run experiment</button>
+      <button class="btn" id="lab-csv" disabled>Export CSV</button><button class="btn" id="lab-json" disabled>Export JSON</button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="lab-bar"></i></div>
+    <p id="lab-status" class="small" role="status">Not run yet. One run takes about 10–20 seconds.</p>
+    <div class="kpis">
+      <div><b id="kpi-acc" class="num">–</b><span>Style accuracy</span><em id="kpi-acc-s"></em></div>
+      <div><b id="kpi-f1" class="num">–</b><span>Macro F1</span><em id="kpi-f1-s"></em></div>
+      <div><b id="kpi-bpm" class="num">–</b><span>BPM accuracy (±4%)</span><em id="kpi-bpm-s"></em></div>
+      <div><b id="kpi-mae" class="num">–</b><span>BPM mean error</span><em id="kpi-mae-s"></em></div>
+    </div>
+    <div class="lab-grid">
+      <figure><figcaption>Confusion matrix <span>true style (rows) × predicted (columns)</span></figcaption><div id="lab-cm" class="scroll"><p class="empty">Run the experiment to see it.</p></div></figure>
+      <figure><figcaption>Feature map <span>every song placed by its 13 features (PCA, 2 dimensions)</span></figcaption><div id="lab-pca"><p class="empty">Run the experiment to see it.</p></div></figure>
+      <figure><figcaption>Accuracy by k <span>how many neighbours vote</span></figcaption><div id="lab-k-chart"><p class="empty">–</p></div></figure>
+      <figure><figcaption>Most useful features <span>accuracy lost when a feature is scrambled</span></figcaption><div id="lab-imp"><p class="empty">–</p></div></figure>
+    </div>
+    <h3>Try the model on your decks</h3>
+    <p class="small">Load any song on a deck, including your own MP3, and the model predicts its style and recommends what to play next.</p>
+    <div class="row"><button class="btn" id="lab-a">Analyse Deck A</button><button class="btn" id="lab-b">Analyse Deck B</button></div>
+    <div id="lab-pred" class="lab-pred"></div>
+    <h3>Experiment history</h3>
+    <div id="lab-hist" class="list"><p class="empty">No experiments saved yet.</p></div>
+    <p class="small lab-note">Honest note: the training songs are generated by DMIX itself (8 styles, varied tempo, key and noise), so scores show that the pipeline works, not real-world accuracy. Adding real labelled songs is the next step.</p>
+  </div>
+      </section>
+  </div>
+</aside>
+
+<nav class="bottombar" aria-label="Sections">
+  <button type="button" data-drawer="mix" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>Mix</button>
+  <button type="button" data-drawer="music"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Music</button>
+  <button type="button" data-drawer="playlists"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h7M17 14v6l4-3z"/></svg>Playlists</button>
+  <button type="button" data-drawer="library"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4v16"/></svg>Library</button>
+  <button type="button" data-drawer="know"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M9 11h4M11 9v4"/></svg>Know it</button>
+  <button type="button" data-drawer="lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Lab</button>
+</nav>
+
+<div class="tour" id="tour" hidden>
+  <div class="tour-hole" id="tour-hole"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t">
+    <span class="tour-n" id="tour-n"></span>
+    <h3 id="tour-t"></h3><p id="tour-p"></p>
+    <div class="row"><button class="btn sm" id="tour-skip" type="button">Skip</button><button class="btn main sm" id="tour-next" type="button">Next</button></div>
+  </div>
+</div>
+
+<div class="pro-modal" id="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-h" hidden>
+  <div class="pro-card">
+    <button class="pro-x" id="pro-x" type="button" aria-label="Close">×</button>
+    <p class="pro-kicker"><span class="spark">✦</span> <span id="pro-why">D·MIX Pro</span></p>
+    <h2 id="pro-h">Make every mix your signature.</h2>
+    <p class="pro-sub" id="pro-sub">Free stays free forever. Pro adds the studio extras that make your mixes stand out.</p>
+    <div class="bill" role="group" aria-label="Billing"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly <b>save 33%</b></button></div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Free</h3><div class="amt">€0<small>forever</small></div>
+        <ul><li>Two decks, BPM sync, EQ and effects</li><li>Auto Blend, Stories, Surprise me</li><li>6 visual styles, 8 colour palettes</li><li>Record up to 60 seconds (WEBM)</li><li>3 playlists, ML Lab</li></ul>
+        <button class="btn" id="pro-free" type="button" disabled>Your plan</button>
+      </div>
+      <div class="tier pro">
+        <span class="ribbon">Most popular</span>
+        <h3>Pro</h3><div class="amt"><span id="pro-amt">€4.99</span><small id="pro-per">/ month</small></div>
+        <ul><li><b>4 signature visuals:</b> Vinyl, Blend DNA, Skyline, Kaleido</li><li><b>Velvet and Gold</b> palettes</li><li>Record with no time limit</li><li>Lossless WAV export</li><li>Unlimited playlists</li><li>No watermark on visuals</li><li>First access to MP3 export and stems</li></ul>
+        <button class="btn gold" id="pro-trial" type="button">Start 7-day free trial</button>
+        <p class="tiny" id="pro-note">Then €4.99 a month. Cancel anytime.</p>
+      </div>
+      <div class="tier">
+        <h3>Student</h3><div class="amt">€2.99<small>/ month</small></div>
+        <ul><li>Everything in Pro</li><li>For students with a university e-mail</li><li>Made for music classes and projects</li></ul>
+        <button class="btn" id="pro-student" type="button">Start student trial</button>
+      </div>
+    </div>
+    <p class="tiny proto">University prototype: no payment is taken. The trial unlocks Pro on this device only.</p>
+  </div>
+</div>
+<div class="np" id="np" hidden><div class="tp ">
+        <button class="tp-b" type="button" data-tp="back" aria-label="Back 4 bars (Shift + ←)" title="Back 4 bars (Shift + ←)"><svg viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button>
+        <button class="tp-b tp-pp" type="button" data-tp="pp" aria-label="Play (Space)" title="Play / pause (Space)"><svg viewBox="0 0 24 24" class="ic-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <button class="tp-b" type="button" data-tp="fwd" aria-label="Forward 4 bars (Shift + →)" title="Forward 4 bars (Shift + →)"><svg viewBox="0 0 24 24"><path d="M13 6l7 6-7 6zM4 6l7 6-7 6z"/></svg></button>
+        <button class="tp-b" type="button" data-tp="next" aria-label="Next song (N)" title="Blend into the next song (N)"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM16 6h2v12h-2z"/></svg></button>
+        <div class="tp-info"><span class="tp-title">Nothing playing</span><input class="tp-seek" type="range" min="0" max="1000" value="0" aria-label="Position in the song"><span class="tp-time"></span></div>
+        <button class="tp-b heart" type="button" title="Save this moment (H)" aria-label="Save this moment (H)">♥</button>
+      </div><span class="np-keys">Space play/pause · Shift ← → skip · N next · H save</span></div>
+<input type="file" id="add-input" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" multiple hidden>
+<div class="dropzone" id="dropzone" hidden><div><b>Drop your songs</b><span>They are added to D·MIX and the first one goes on a free deck.</span></div></div>
+<div class="mpop" id="mpop" role="status" hidden><span>⚡ That drop! Keep it?</span><button class="btn sm main" id="mpop-save" type="button">♥ Save this moment</button><button class="mpop-x" id="mpop-x" type="button" aria-label="No thanks">✕</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/js/studio.js"></script>
+<script src="/js/lab.js"></script>
+<script src="/js/knowit.js"></script>
+<script src="/js/visuals.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DMIX: restart (fixes 'old version' on localhost)",
+      "type": "shell",
+      "command": "bash restart-dmix.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: run tests",
+      "type": "npm",
+      "script": "test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: start in Docker",
+      "type": "npm",
+      "script": "docker:up",
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: stop Docker",
+      "type": "npm",
+      "script": "docker:down",
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: download music dataset (Docker)",
+      "type": "npm",
+      "script": "docker:dataset",
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: open database viewer (Docker)",
+      "type": "npm",
+      "script": "docker:db-viewer",
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: back up dataset + database",
+      "type": "npm",
+      "script": "docker:backup",
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: show server logs",
+      "type": "npm",
+      "script": "docker:logs",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: run without Docker (dev, auto-reload)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "DMIX: check code",
+      "type": "npm",
+      "script": "check",
+      "problemMatcher": []
+    }
+  ]
+}
