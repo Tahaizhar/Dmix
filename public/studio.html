@@ -46,11 +46,11 @@
   <div class="screen-stage" id="stage" data-screen="play">
     <section class="scr scr-stories" aria-label="Stories">
       <div class="easy" id="easy">
-        <div class="easy-h"><h2>Mix for me</h2><p>Pick a genre and press play. D·MIX plays it and blends into a new song by itself, again and again. You just listen, or move the Blend slider.</p></div>
+        <div class="easy-h"><h2>Mix for me</h2><p>Pick a genre, press play. D·MIX keeps blending in new songs.</p></div>
         <div class="gchips" id="easy-genres" role="group" aria-label="Genre for Mix for me"></div>
         <div class="easy-row"><button class="btn main easy-go" id="easy-go" type="button">▶ Mix for me</button><button class="btn" id="easy-next" type="button" hidden>Next song now</button><span class="small" id="easy-now" aria-live="polite"></span></div>
       </div>
-      <div class="stories-h"><h2>Pick a story</h2><p>Each story is two songs that belong together, with its own colours and visuals. One tap and it plays.</p></div>
+      <div class="stories-h"><h2>Pick a story</h2><p>Two songs that belong together. One tap.</p></div>
       <div class="stories" id="stories"></div>
     </section>
 
@@ -153,7 +153,7 @@
       </div>
       <button class="btn sm vis-fs" id="vis-fs" type="button">Full screen</button>
     </div>
-    <p class="small">The visuals follow what you hear: bass, mids and highs drive the shapes, and every beat of the leading deck makes a pulse, so they move in time with the BPM. Pick any colour palette, or <b>Cycle</b> to change colours with the music every 8 bars. Keys: <kbd>V</kbd> next style, <kbd>C</kbd> next colours, <kbd>F</kbd> full screen.</p>
+    <p class="small">Moves with the bass, mids, highs and every beat. Keys: <kbd>V</kbd> style, <kbd>C</kbd> colours, <kbd>F</kbd> full screen.</p>
 </section>
     </div>
   </div>
@@ -181,7 +181,7 @@
   <div class="drawer-body">
       <section class="dpanel" data-panel="music" id="search-sec" aria-label="Search music" hidden>
   <div class="card">
-    <button class="addzone" type="button" data-add-songs><b>+ Add your own songs</b><span>Tap to choose files, or drag songs onto D·MIX anywhere. MP3, WAV, M4A, OGG, FLAC.</span></button>
+    <button class="addzone" type="button" data-add-songs><b>+ Add your own songs</b><span>Choose files, or drag songs anywhere onto D·MIX.</span></button>
     <div class="dh"><h2>Search music</h2><span class="small" id="search-meta"></span></div>
     <form class="search" id="search" role="search"><input type="search" id="q" placeholder="Songs, artists, styles or a BPM, e.g. “house 124”" aria-label="Search music"><button class="btn main">Search</button></form>
     <div class="filters">
@@ -216,7 +216,7 @@
       <section class="dpanel" data-panel="library" id="library" aria-label="My remix library" hidden>
   <div class="card moments-card">
     <div class="dh"><h2>Listen what moves you</h2><span class="small" id="moments-count"></span></div>
-    <p class="small">Hear something you love? Tap <b>♥ Save this moment</b> and D·MIX keeps it. Loop it, cut it out as its own clip, or download it.</p>
+    <p class="small">Tap <b>♥</b> while a song plays to keep the moment. Loop it, cut it or download it.</p>
     <div id="moments"></div>
   </div>
   <div class="card">
@@ -226,14 +226,14 @@
       <input type="text" id="mix-name" placeholder="Name your mix, e.g. Friday Warm-up" style="flex:1 1 240px" maxlength="60">
       <button class="btn main" id="save-mix">Save mix</button>
     </div>
-    <p class="small">A saved mix keeps its songs, tempo, EQ, volume and crossfader. Open it, load a different song on a deck to swap it, and save again. Saved in the DMIX database (data/dmix.db).</p>
+    <p class="small">Every mix keeps all its settings. Open it, swap a song, save again.</p>
     <div class="list" id="list"></div>
   </div>
       </section>
       <section class="dpanel" data-panel="know" id="know" aria-label="Know it" hidden>
   <div class="card">
     <div class="dh"><h2>Know it</h2><span class="small">What is inside a song</span></div>
-    <p class="small">Tempo, key, genre, the map of the song, the drum pattern, the instruments and the lyrics.</p>
+    <p class="small">Drop a song and see what's inside.</p>
     <label class="k-drop" id="k-drop"><input type="file" id="k-file" accept="audio/*" hidden><b>Drop a song here</b><span>or tap to choose an MP3, WAV, M4A or OGG file</span></label>
     <div class="row k-decks"><button class="btn sm" id="k-deck-a" type="button">Explain the song on deck A</button><button class="btn sm" id="k-deck-b" type="button">Explain the song on deck B</button></div>
     <div class="progress" id="k-prog" hidden><i></i></div>
@@ -267,7 +267,7 @@
       <figure><figcaption>Most useful features <span>accuracy lost when a feature is scrambled</span></figcaption><div id="lab-imp"><p class="empty">–</p></div></figure>
     </div>
     <h3>Try the model on your decks</h3>
-    <p class="small">Load any song on a deck, including your own MP3, and the model predicts its style and recommends what to play next.</p>
+    <p class="small">Predicts the style of any song and suggests what to play next.</p>
     <div class="row"><button class="btn" id="lab-a">Analyse Deck A</button><button class="btn" id="lab-b">Analyse Deck B</button></div>
     <div id="lab-pred" class="lab-pred"></div>
     <h3>Experiment history</h3>

@@ -1230,7 +1230,7 @@ function renderMoments() {
         <button class="btn sm" data-act="clip" type="button">✂ Cut as a clip</button>${HAS_SERVER ? '<button class="btn sm" data-act="dl" type="button">⬇ Download</button>' : ''}
       </div>
       <div class="mo-row mo-len"><span class="small">Length</span>${[4, 8, 16].map((b) => `<button class="chip${m.bars === b ? ' on' : ''}" data-act="len" data-b="${b}" type="button">${b} bars</button>`).join('')}<span class="small">Move</span><button class="chip" data-act="nudge" data-n="-1" type="button" aria-label="One bar earlier">‹ 1 bar</button><button class="chip" data-act="nudge" data-n="1" type="button" aria-label="One bar later">1 bar ›</button></div>
-    </div>`).join('') : '<p class="small mo-empty">Nothing saved yet. While a song plays, tap <b>♥ Save this moment</b> (or press H) and D·MIX keeps the next 8 bars. After a drop, D·MIX offers to keep it for you.</p>';
+    </div>`).join('') : '<p class="small mo-empty">Nothing saved yet. Tap <b>♥</b> (or H) while a song plays.</p>';
 }
 $('moments').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-act]'), card = e.target.closest('[data-m]'); if (!b || !card) return;
@@ -1376,14 +1376,11 @@ $('easy-next').addEventListener('click', () => { if (easy && !blendJob) easyNext
 
 /* ---------- first-time tour ---------- */
 const TOUR = [
-  { sel: '#easy', t: 'The easiest way', p: 'Pick a genre and press Mix for me. D·MIX plays and blends songs by itself. Nothing else to learn.' },
-  { sel: '.pmid .heart', t: 'Keep what moves you', p: 'Love the part that is playing, like the bars after a drop? Tap the heart. Loop it, cut it or download it from your Library.' },
-  { sel: '#stories', t: 'Or start with a story', p: 'Each story plays two songs that belong together, with its own colours. Tap one and it starts.' },
-  { sel: '#pa-card', t: 'Your two songs', p: 'Song A and song B. Play or pause them here, or tap Choose song to pick another.' },
-  { sel: '#p-xf', t: 'Blend', p: 'Slide from A to B. D·MIX keeps both songs on the same beat for you.' },
-  { sel: '#p-auto', t: 'Let D·MIX do it', p: 'Auto Blend makes a smooth transition for you. Surprise me finds a song that fits.' },
-  { sel: '#screens', t: 'More ways to mix', p: 'DJ for every control, See Blend for the visuals, Together for both at once.' },
-  { sel: '.topright', t: 'Everything else', p: 'Music, playlists, your library and the ML Lab open in a side drawer. Tap ? any time to see this tour again.' },
+  { sel: '#easy', t: 'Easiest start', p: 'Pick a genre, press Mix for me. That is all.' },
+  { sel: '#pa-card', t: 'Your two songs', p: 'Play, pause or choose another song here.' },
+  { sel: '#p-xf', t: 'Blend', p: 'Slide from A to B. The beat stays in sync.' },
+  { sel: '.pmid .heart', t: 'Keep a moment', p: 'Love what you hear? Tap ♥.' },
+  { sel: '.topright', t: 'Everything else', p: 'Music, playlists, Know it and your library open here. Tap ? to see this again.' },
 ];
 let tourI = 0;
 function placeTour() {

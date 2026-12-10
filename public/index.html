@@ -70,6 +70,13 @@
 .nav nav{gap:8px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.pcard{display:flex;flex-direction:column;gap:4px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.pcard:hover{border-color:var(--brass);transform:translateY(-2px)}
+.pcard .who{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.pcard b{font:400 22px/1.2 var(--display)}.pcard .what{color:var(--quiet);font-size:15px}.pcard .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--wine)}
+.also{margin-top:16px;color:var(--quiet);text-align:center}
 .feat{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
 .feat h3{margin:0 0 6px;font:400 22px var(--display)}.feat p{margin:0;color:var(--quiet);font-size:15px}
 footer{border-top:1px solid var(--line);padding:28px max(4vw,14px);color:var(--quiet);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
@@ -79,15 +86,15 @@ footer a{color:var(--hi)}
 <body>
 <header class="nav">
   <a class="brand" href="/"><img src="/logo.svg" alt="" width="34" height="26"><span class="wm">D<em>·</em>MIX</span><span class="tagline">Do it yourself</span></a>
-  <nav><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#features">Features</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="/studio#lab">ML Lab</a><button class="mode-btn" type="button" aria-label="Switch to bright mode" title="Switch to bright mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="btn main" href="/studio">Open the studio</a></nav>
+  <nav><a class="hide-s" href="#how">How it works</a><a class="hide-s" href="#for-you">For you</a><a class="hide-s" href="#pricing">Pricing</a><a class="hide-s" href="/studio#lab">ML Lab</a><button class="mode-btn" type="button" aria-label="Switch to bright mode" title="Switch to bright mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="btn main" href="/studio">Open the studio</a></nav>
 </header>
 
 <section class="hero">
   <div class="copy">
     <p class="kicker">D·MIX — Do it yourself</p>
     <h1>Drop two songs.<br><em>Feel them lock.</em></h1>
-    <p>D·MIX finds the beat, matches the tempo and hands you the lows, mids and highs. Free music, right in your browser.</p>
-    <div class="cta"><a class="btn main big" href="/studio">Start mixing, it's free</a><a class="btn big" href="#how">See how it works</a></div>
+    <p>D·MIX matches the beat for you. Free, legal music, right in your browser.</p>
+    <div class="cta"><a class="btn main big" href="/studio">Start mixing, it's free</a><a class="btn big" href="#for-you">What it does for you</a></div>
   </div>
   <div class="wall" id="wall" aria-hidden="true">
     <div class="chip c1">Deck A · detected<b>124.0 BPM</b></div>
@@ -97,37 +104,35 @@ footer a{color:var(--hi)}
 
 <section class="sec" id="how">
   <div class="wrap">
-    <h2>From two tracks to your mix in a minute</h2>
-    <p class="lead">No DJ course, no expensive gear. D·MIX does the counting so you can do the feeling.</p>
+    <h2>Your mix in three taps</h2>
     <div class="grid3">
-      <div class="step"><div class="n">1</div><h3>Pick your songs</h3><p>Tap a story, choose from the D·MIX songs, or drop in your own file. BPM is detected the moment a song loads.</p></div>
-      <div class="step"><div class="n">2</div><h3>Sync and shape</h3><p>One tap matches the tempo and lines up the beat. Then boost the bass, soften the vocals or brighten the highs.</p></div>
-      <div class="step"><div class="n">3</div><h3>Save, swap, share</h3><p>Every mix stays editable in your library. Swap a song next week, record it again and download it with the artist credits included.</p></div>
+      <div class="step"><div class="n">1</div><h3>Pick</h3><p>A genre, a story or your own song.</p></div>
+      <div class="step"><div class="n">2</div><h3>Sync</h3><p>One tap matches the beat. Shape the bass, mids and highs.</p></div>
+      <div class="step"><div class="n">3</div><h3>Keep</h3><p>Save the mix, loop your favourite moment, download it with credits.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="features">
+<section class="sec alt" id="for-you">
   <div class="wrap">
-    <h2>What you can enjoy in D·MIX</h2>
-    <p class="lead">Everything you need to make your own mix, nothing you don't.</p>
-    <div class="feats"><div class="feat sigf"><h3>Listen what moves you</h3><p>Hear something you love, like the bars right after a drop? Tap ♥ and keep it. Loop it, cut it out as its own clip or download it.</p></div><div class="feat sigf"><h3>Add your own songs</h3><p>Drag songs from your computer anywhere onto D·MIX. They are checked, their tempo and genre found, and the first one is ready on a deck.</p></div><div class="feat sigf"><h3>Mix for me</h3><p>Pick one of 15 genres and press play. D·MIX picks the songs and blends them by itself, again and again.</p></div><div class="feat sigf"><h3>Know it</h3><p>Drop in any song and see what is inside: tempo, key, genre, the map of the song, the drum pattern, the instruments and the lyrics.</p></div><div class="feat sigf"><h3>Live art with Genre Match</h3><p>Your mix painted live in watercolor, ink, graffiti, pixel art or glitch. Each genre gets its own art, and the crossfader blends the two.</p></div><div class="feat"><h3>Stories</h3><p>Six moods, from Sunrise to Night Drive. One tap plays two songs that belong together, with their own colours.</p></div><div class="feat"><h3>Auto Blend</h3><p>One tap moves from one song to the next in perfect time, with a smooth bass swap like a real DJ.</p></div><div class="feat"><h3>Surprise me</h3><p>Not sure what comes next? D·MIX picks a song that fits the tempo of the one playing.</p></div><div class="feat"><h3>See Blend</h3><p>Watch your music: spectrum, waves, water and smoke, moving with the beat. When the bass drops, the screen drops with it.</p></div><div class="feat sigf"><h3><span class="spark">✦</span> Signature visuals <b class="pro-tag">PRO</b></h3><p>Vinyl, Blend DNA, Skyline and Kaleido show both songs at once: two spinning records, two strands of one helix, the D·MIX logo as a living skyline.</p></div><div class="feat"><h3>Four ways to mix</h3><p>Play for the simplest start, DJ for every control, See Blend for visuals, Together for both at once.</p></div><div class="feat"><h3>Playlists and Auto DJ</h3><p>Line up your songs and let Auto DJ bring in the next one after every blend.</p></div><div class="feat"><h3>Your library</h3><p>Every mix is saved with its songs, tempo and sound, ready to open, change and record again.</p></div><div class="feat"><h3>ML Lab</h3><p>D·MIX learns music styles from rhythm and sound, predicts the style of any song and suggests what to play next.</p></div><div class="feat"><h3>Day and night</h3><p>A warm ivory day mode and a deep night mode. D·MIX remembers which one you like.</p></div></div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <h2>Made for people who just want to mix</h2>
-    <p class="lead">From your first mix to your hundredth class playlist.</p>
-    <div class="made"><span>Bedroom DJs</span><span>Content creators</span><span>Music students</span><span>Party hosts</span><span>Independent artists</span><span>Fitness coaches</span></div>
+    <h2>Made for you</h2>
+    <div class="pcards">
+      <a class="pcard" href="/studio"><span class="who">Bedroom DJ</span><b>Smooth transitions, no pro gear</b><span class="what">Sync and a 3-band EQ</span><span class="go">Open the studio →</span></a>
+      <a class="pcard" href="/studio"><span class="who">Party host</span><b>Music that keeps going by itself</b><span class="what">Mix for me: pick a genre, press play</span><span class="go">Start a party mix →</span></a>
+      <a class="pcard" href="/studio#search-sec"><span class="who">Content creator</span><b>Legal music for videos</b><span class="what">Creative Commons songs, credits included</span><span class="go">Find music →</span></a>
+      <a class="pcard" href="/studio#know"><span class="who">Music student</span><b>See how a song is built</b><span class="what">Know it: tempo, key, drums, instruments</span><span class="go">Explain a song →</span></a>
+      <a class="pcard" href="/studio#search-sec"><span class="who">Independent artist</span><b>Get your songs remixed</b><span class="what">Drag your songs in, credited in every mix</span><span class="go">Add your songs →</span></a>
+      <a class="pcard" href="/studio#playlists"><span class="who">Fitness coach</span><b>One steady tempo for a whole class</b><span class="what">Playlists with Auto DJ</span><span class="go">Build a playlist →</span></a>
+    </div>
+    <p class="also">Also inside: live art visuals · ♥ save your favourite moments · ML Lab · day and night mode</p>
   </div>
 </section>
 
 <section class="sec" id="ml">
   <div class="wrap mlgrid">
     <div>
-      <h2>Machine learning, built in</h2>
-      <p class="lead">D·MIX listens to every song: it measures tempo, brightness and the balance of lows, mids and highs, then predicts the style and suggests what to play next. Run the experiment yourself in the ML Lab and export the results.</p>
+      <h2>Machine learning inside</h2>
+      <p class="lead">D·MIX hears the tempo and style of every song and suggests what to play next.</p>
       <a class="btn main big" href="/studio#lab">Open the ML Lab</a>
     </div>
     <div class="mlcard" aria-hidden="true">
@@ -141,14 +146,14 @@ footer a{color:var(--hi)}
 
 <section class="sec alt" id="pricing">
   <div class="wrap">
-    <h2>Free to mix. Pro when you want your signature.</h2>
-    <p class="lead">You pay for features and quality, never for the music.</p>
+    <h2>Free to mix. Pro for your signature.</h2>
+    <p class="lead">You pay for features, never for the music.</p>
     <div class="price3">
-      <div class="plan"><h3>Free</h3><div class="p">€0 <small>forever</small></div><ul><li>Two decks, BPM sync, 3-band EQ and effects</li><li>Auto Blend, Stories, Surprise me</li><li>10 visual styles incl. Genre Match, 8 palettes</li><li>Mix for me and Know it</li><li>Record up to 60 seconds</li><li>3 playlists and the ML Lab</li></ul><a class="btn" href="/studio">Start mixing free</a></div>
-      <div class="plan pro"><span class="ribbon">Most popular</span><h3>Pro</h3><div class="p">€4.99 <small>/ month · or €39.99 / year</small></div><ul><li><b>4 signature visuals</b> you only find in D·MIX</li><li>Velvet and Gold palettes, no watermark</li><li>Record with no time limit, lossless WAV</li><li>Unlimited playlists</li><li>First access to MP3 export and stems</li></ul><a class="btn gold" href="/studio#pro">Try Pro free for 7 days</a></div>
-      <div class="plan"><h3>Student</h3><div class="p">€2.99 <small>/ month</small></div><ul><li>Everything in Pro</li><li>With a university e-mail</li><li>Made for music classes and projects</li></ul><a class="btn" href="/studio#pro">Start student trial</a></div>
+      <div class="plan"><h3>Free</h3><div class="p">€0 <small>forever</small></div><ul><li>Sync, EQ, Mix for me, Know it</li><li>10 visual styles</li><li>60-second recordings</li><li>3 playlists</li></ul><a class="btn" href="/studio">Start mixing free</a></div>
+      <div class="plan pro"><span class="ribbon">Most popular</span><h3>Pro</h3><div class="p">€4.99 <small>/ month</small></div><ul><li>4 signature visuals, no watermark</li><li>Unlimited recording, WAV</li><li>Unlimited playlists</li><li>First access to MP3 and stems</li></ul><a class="btn gold" href="/studio#pro">Try Pro free for 7 days</a></div>
+      <div class="plan"><h3>Student</h3><div class="p">€2.99 <small>/ month</small></div><ul><li>Everything in Pro</li><li>With a university e-mail</li></ul><a class="btn" href="/studio#pro">Start student trial</a></div>
     </div>
-    <p class="small" style="margin-top:14px">Prices are a proposal for this university project. The trial in this prototype takes no payment.</p>
+    <p class="small" style="margin-top:14px">University prototype: the trial takes no payment.</p>
   </div>
 </section>
 

@@ -23,7 +23,7 @@ mode_head=re.search(r'<script>try\{document\.documentElement.*?</script>',home).
 homestyle=re.search(r'<style>(.*?)</style>',home,re.S).group(1)
 homebody=re.search(r'<body>(.*?)<script>',home,re.S).group(1)
 homescript=re.search(r'<script>\n\{(.*?)</script>',home,re.S).group(0)[len('<script>'):-len('</script>')]
-homebody=homebody.replace('href="/studio#pro"','href="#pro"').replace('href="/studio#lab"','href="#lab"').replace('href="/studio"','href="#studio"').replace('src="/logo.svg"','src="'+logo_uri+'"').replace('class="brand" href="/"','class="brand" href="#home"')
+homebody=re.sub(r'href="/studio#([a-z-]+)"', r'href="#\1"', homebody).replace('href="/studio"','href="#studio"').replace('src="/logo.svg"','src="'+logo_uri+'"').replace('class="brand" href="/"','class="brand" href="#home"')
 homebody='<div id="home-view">\n'+homebody.strip()+'\n</div>\n'
 studiobody=re.search(r'<body>(.*?)<script src',studio,re.S).group(1)
 studiobody=studiobody.replace('src="/logo.svg"','src="'+logo_uri+'"').replace('class="brand" href="/"','class="brand" href="#home"')
