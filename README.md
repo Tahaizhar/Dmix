@@ -236,12 +236,20 @@ tempo and beat grid, key (with Camelot code for harmonic mixing), genre, energy,
 (intro, build-up, drop, break, outro), the drum pattern of one bar (kick, snare, hi-hats), which instruments play and where
 (kick, bass, snare, hi-hats, vocals, pads, melody), and on request the **lyrics**, written out by a speech model (Whisper)
 that runs in your browser and is downloaded once (about 80 MB). Everything is an estimate and can be downloaded as a report.
+
+**Listen inside and Sampler.** Every built-in D·MIX song is a full arranged song (intro, build-up, drop, break, drop, outro), and
+Know it breaks it down *exactly*: how each instrument is composed (kick, snare, hi-hats, bass, chords, melody and, in the vocal
+songs, a synthesised voice), where it plays, and its own audio track to switch on and off or solo. Any song you upload can be
+split too: harmonic/percussive separation plus pitch ranges and the stereo centre give estimated kick, snare, hi-hats, bass,
+voice and chord tracks (tested against the exact tracks of a D·MIX song: kick 1.00, voice 0.95, bass 0.90, hi-hats 0.57
+correlation). Every song also plays as Lows / Mids / Highs. The **Sampler** turns each section and each instrument into a pad
+(keys 1–0, Q–Y) that starts on the beat of the playing deck and loops over your mix.
 Code: `public/js/knowit.js`.
 
 ## More music
 
 `npm run docker:dataset` now downloads free, remixable songs for **every genre** (3 each, about 45 songs).
-Options: `--per-genre 5`, `--genres house,lofi,trap`. In the studio, **Music → Free online** searches free
+Options: `--per-genre 5`, `--genres house,lofi,trap`, `--vocals 5` (extra searches for vocal techno and vocal house; `0` turns them off). In the studio, **Music → Free online** searches free
 Creative Commons music live, by genre.
 
 ## Publish this repository on GitHub

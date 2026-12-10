@@ -37,7 +37,7 @@ test('pages are served with the current design', async () => {
   const home = await (await fetch(BASE + '/')).text();
   assert.match(home, /Made for you/);
   const studio = await (await fetch(BASE + '/studio')).text();
-  for (const s of ['Auto Blend', 'Surprise me', 'See Blend', 'data-screen="together"', 'id="drawer"', 'id="pro-modal"', 'data-vis="vinyl"', 'data-vis="dna"', 'data-vis="skyline"', 'data-vis="kaleido"', 'data-vis="genre"', 'data-vis="watercolor"', 'id="know"', 'id="easy-go"', 'data-src="online"', '/js/knowit.js', 'id="moments"', 'data-add-songs', 'id="dropzone"', 'class="btn heart"']) assert.ok(studio.includes(s), s);
+  for (const s of ['Auto Blend', 'Surprise me', 'See Blend', 'data-screen="together"', 'id="drawer"', 'id="pro-modal"', 'data-vis="vinyl"', 'data-vis="dna"', 'data-vis="skyline"', 'data-vis="kaleido"', 'data-vis="genre"', 'data-vis="watercolor"', 'id="know"', 'id="easy-go"', 'data-src="online"', '/js/knowit.js', 'id="moments"', 'data-add-songs', 'id="dropzone"', 'class="btn heart"', 'id="k-demo"', 'data-vis="club"']) assert.ok(studio.includes(s), s);
   assert.match(home, /Try Pro free for 7 days/);
   assert.ok(!/Jamendo|ccMixter|Internet Archive/.test(studio), 'no outside-service names on screen');
   assert.ok(!/data-vis="universe"/.test(studio), 'Universe was replaced by the art styles');

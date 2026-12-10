@@ -7,9 +7,9 @@ if (X && document.getElementById('vis')) {
 const { decks, $ } = X;
 const cv = $('vis'), stage = $('vis-stage'), G0 = cv.getContext('2d');
 let g = G0;
-const MODES = ['genre', 'watercolor', 'ink', 'oil', 'graffiti', 'pixel', 'glitch', 'glass', 'spectrum', 'radial', 'waves', 'water', 'smoke', 'vinyl', 'dna', 'skyline', 'kaleido'];
+const MODES = ['genre', 'club', 'watercolor', 'ink', 'oil', 'graffiti', 'pixel', 'glitch', 'glass', 'spectrum', 'radial', 'waves', 'water', 'smoke', 'vinyl', 'dna', 'skyline', 'kaleido'];
 const PRO_MODES = ['oil', 'glass', 'vinyl', 'dna', 'skyline', 'kaleido'];
-const NAMES = { vinyl: 'Vinyl', dna: 'Blend DNA', skyline: 'Skyline', kaleido: 'Kaleido', oil: 'Oil paint', glass: 'Stained glass', watercolor: 'Watercolor', ink: 'Ink', graffiti: 'Graffiti', pixel: 'Pixel', glitch: 'Glitch', genre: 'Genre Match' };
+const NAMES = { vinyl: 'Vinyl', dna: 'Blend DNA', skyline: 'Skyline', kaleido: 'Kaleido', oil: 'Oil paint', glass: 'Stained glass', club: 'Techno Club', watercolor: 'Watercolor', ink: 'Ink', graffiti: 'Graffiti', pixel: 'Pixel', glitch: 'Glitch', genre: 'Genre Match' };
 const PREVIEW_MS = 20000, previewUsed = {};
 const isPro = () => !!(X.Plan && X.Plan.pro);
 let mode = 'genre'; try { mode = MODES.includes(localStorage.getItem('dmix-vis')) ? localStorage.getItem('dmix-vis') : 'genre'; } catch (e) {}
@@ -136,7 +136,7 @@ function deformPoly(pts, depth, amt) {
 function polyPath(p, cx, cy, s) { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(cx + x * s, cy + y * s) : g.moveTo(cx + x * s, cy + y * s))); g.closePath(); }
 /* Genre Match: genre -> art medium + colours */
 const GL = X.GENRES || {};
-const GENRE_ART = { house: ['glass', 'candy'], techno: ['pixel', 'ocean'], disco: ['glass', 'candy'], afro: ['oil', 'sunset'], trance: ['watercolor', 'aurora'], hiphop: ['graffiti', 'fire'],
+const GENRE_ART = { house: ['glass', 'candy'], techno: ['club', 'dmix'], disco: ['glass', 'candy'], afro: ['oil', 'sunset'], trance: ['watercolor', 'aurora'], hiphop: ['graffiti', 'fire'],
   chill: ['watercolor', 'dmix'], dnb: ['glitch', 'neon'], reggaeton: ['graffiti', 'sunset'], lofi: ['ink', 'dmix'], trap: ['graffiti', 'neon'], dubstep: ['glitch', 'fire'],
   funk: ['oil', 'sunset'], ambient: ['ink', 'aurora'], garage: ['pixel', 'candy'] };
 const FREE_ALT = { glass: 'watercolor', oil: 'graffiti' };
@@ -296,6 +296,53 @@ const MODE = {
     },
   },
   /* ===== Live art: the music painted in different media ===== */
+  // Techno Club: a dark warehouse night. An LED wall plays the spectrum, laser fans sweep with the tempo,
+  // haze glows with the bass, a strobe hits every fourth beat, and the crowd moves on the kick.
+  club: {
+    crowd: null, strobe: 0, beatN: 0, fan: 0,
+    beat(strong) { this.beatN++; if (this.beatN % 4 === 0 || strong) this.strobe = reduce ? 0 : 1; this.fan = 1; },
+    draw(dt) {
+      const pl = P(), v = logBins(48);
+      g.globalCompositeOperation = 'source-over'; g.fillStyle = 'rgba(4,3,5,0.6)'; g.fillRect(0, 0, W, H);
+      // LED wall
+      const cols = 48, rows = 14, cw = W / cols, wallH = H * 0.5, ch = wallH / rows;
+      for (let i = 0; i < cols; i++) {
+        const lit = Math.round(Math.min(1, v[i] * 1.25) * rows);
+        for (let r = 0; r < rows; r++) {
+          const on = r < lit, c = r > rows * 0.66 ? pl.high : r > rows * 0.33 ? pl.mid : pl.low;
+          g.fillStyle = on ? rgba(c, 0.55 + B.pulse * 0.3) : 'rgba(255,255,255,0.035)';
+          g.beginPath(); g.arc(i * cw + cw / 2, wallH - r * ch - ch / 2 + H * 0.04, Math.min(cw, ch) * 0.28, 0, 7); g.fill();
+        }
+      }
+      // haze
+      g.globalCompositeOperation = 'lighter';
+      const hz = g.createRadialGradient(W / 2, H * 0.62, 0, W / 2, H * 0.62, W * 0.6); hz.addColorStop(0, rgba(pl.low, 0.1 + A.low * 0.22)); hz.addColorStop(1, rgba(pl.low, 0));
+      g.fillStyle = hz; g.fillRect(0, 0, W, H);
+      // lasers: three emitters, fans that sweep with the beat
+      const sw = t * spd() * 0.55, em = [[W * 0.5, H * 0.02], [W * 0.08, H * 0.05], [W * 0.92, H * 0.05]], n = 7, amt = 0.25 + A.mid * 0.6 + this.fan * 0.3;
+      em.forEach(([ex, ey], e) => {
+        for (let i = 0; i < n; i++) {
+          const a = Math.PI / 2 + (i - (n - 1) / 2) * (0.12 + 0.05 * Math.sin(sw * 0.7 + e)) + Math.sin(sw + e * 2.1) * 0.55, len = H * 1.25;
+          const x2 = ex + Math.cos(a) * len, y2 = ey + Math.sin(a) * len, col = (i + e) % 3 === 0 ? [255, 250, 240] : pl.hue ? hsl((t * 40 + i * 30) % 360, 1, 0.55) : pl.low.map((q, j) => Math.min(255, q + [110, 10, 20][j]));
+          const lg = g.createLinearGradient(ex, ey, x2, y2); lg.addColorStop(0, rgba(col, 0.75 * amt)); lg.addColorStop(1, rgba(col, 0));
+          g.strokeStyle = lg; g.lineWidth = (1.2 + A.high * 2.5) * DPR; g.beginPath(); g.moveTo(ex, ey); g.lineTo(x2, y2); g.stroke();
+        }
+      });
+      this.fan *= 0.9;
+      g.globalCompositeOperation = 'source-over';
+      // crowd
+      if (!this.crowd || this.crowd.w !== W) { const c = []; for (let x = -20; x < W + 40 * DPR; x += (26 + R1() * 18) * DPR) c.push({ x, s: 0.75 + R1() * 0.5, ph: R1() * 6.3, up: R1() }); this.crowd = c; this.crowd.w = W; }
+      const base = H * 1.02;
+      g.fillStyle = '#050405';
+      this.crowd.forEach((p) => {
+        const bob = Math.abs(Math.sin(t * spd() * Math.PI + p.ph)) * 10 * DPR * (0.4 + A.low) + B.pulse * 6 * DPR, s = p.s * DPR, y = base - 120 * s - bob;
+        g.beginPath(); g.arc(p.x, y, 14 * s, 0, 7); g.fill(); g.fillRect(p.x - 22 * s, y + 10 * s, 44 * s, 140 * s);
+        if (p.up < 0.25 + A.level * 0.6) { const arm = (60 + 20 * Math.sin(t * 3 + p.ph)) * s; g.save(); g.lineWidth = 9 * s; g.lineCap = 'round'; g.strokeStyle = '#050405'; g.beginPath(); g.moveTo(p.x - 16 * s, y + 16 * s); g.lineTo(p.x - 26 * s, y - arm); g.moveTo(p.x + 16 * s, y + 16 * s); g.lineTo(p.x + 24 * s, y - arm * 0.9); g.stroke(); g.restore(); }
+      });
+      // strobe on every fourth beat (gentle, and off with reduced motion)
+      if (this.strobe > 0.02) { g.fillStyle = `rgba(255,255,255,${(0.32 * this.strobe).toFixed(3)})`; g.fillRect(0, 0, W, H); this.strobe *= 0.55; }
+    },
+  },
   // Watercolor: soft washes bloom on every beat, bass makes big washes, highs flick paint.
   watercolor: {
     paper: true, blobs: [],

@@ -5,6 +5,7 @@
 //   npm run fetch-music                              (3 songs for every genre, about 45 songs)
 //   npm run fetch-music -- --per-genre 5             (5 songs for every genre)
 //   npm run fetch-music -- --genres house,lofi,trap  (only these genres)
+//   npm run fetch-music -- --vocals 5                (5 songs with vocals per vocal search; 0 = none)
 //   npm run fetch-music -- --count 12 --q techno     (one search, 12 songs)
 //
 // Sources: Internet Archive netlabels + ccMixter (no key needed),
@@ -40,6 +41,9 @@ const GENRE_Q = { house: 'house', techno: 'techno', disco: 'disco', afro: 'afrob
   reggaeton: 'reggaeton', lofi: 'lofi', trap: 'trap', dubstep: 'dubstep', funk: 'funk', ambient: 'ambient', garage: 'uk garage' };
 const genres = arg('genres', Object.keys(GENRE_Q).join(',')).split(',').map((g) => g.trim()).filter((g) => GENRE_Q[g]);
 const perGenre = Math.max(1, Math.min(Number(arg('per-genre', 3)) || 3, 10));
+// Songs with vocals (sung or spoken), searched separately because most free dance music is instrumental
+const VOCAL_Q = [['techno', 'techno vocal'], ['techno', 'vocal techno'], ['house', 'vocal house'], ['house', 'deep house vocals']];
+const vocals = arg('vocals', '3') !== '0' ? Math.max(1, Math.min(Number(arg('vocals', 3)) || 3, 10)) : 0;
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'track';
 
 async function find(query, want, style) {
@@ -71,7 +75,10 @@ async function main() {
   if (!process.env.JAMENDO_CLIENT_ID) console.log('Tip: add JAMENDO_CLIENT_ID to .env to also download from Jamendo.');
   const found = [];
   if (q) found.push(...await find(q, count));
-  else for (const g of genres) { console.log(`\n${g}: searching for ${perGenre} free song(s)…`); found.push(...await find(GENRE_Q[g], perGenre, g)); }
+  else {
+    for (const g of genres) { console.log(`\n${g}: searching for ${perGenre} free song(s)…`); found.push(...await find(GENRE_Q[g], perGenre, g)); }
+    if (vocals) for (const [g, q2] of VOCAL_Q) { if (!genres.includes(g)) continue; console.log(`\nwith vocals (${q2}): searching for ${vocals} free song(s)…`); found.push(...(await find(q2, vocals, g)).map((t) => ({ ...t, vocals: true }))); }
+  }
 
   let credits = [];
   try { credits = JSON.parse(await readFile(path.join(MUSIC, 'credits.json'), 'utf8')); } catch {}
