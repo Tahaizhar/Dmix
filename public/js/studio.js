@@ -695,7 +695,7 @@ function drawPlatter(d, c) {
   g.fillStyle = sheen; g.beginPath(); g.arc(0, 0, r * 0.97, 0, 7); g.fill();
   g.fillStyle = d.buffer ? '#800020' : '#2a2a2a'; g.beginPath(); g.arc(0, 0, r * 0.36, 0, 7); g.fill();
   g.fillStyle = '#e6e6e6'; g.fillRect(-dpr, -r * 0.36, 2 * dpr, r * 0.2);
-  g.fillStyle = 'rgba(255,255,255,.85)'; g.font = `${Math.round(r * 0.24)}px "DM Serif Display",Georgia,serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = 'rgba(255,255,255,.85)'; g.font = `700 ${Math.round(r * 0.24)}px Inter,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(d.k.toUpperCase(), 0, r * 0.05);
   g.restore();
   g.fillStyle = '#0d0d0d'; g.beginPath(); g.arc(cx, cy, r * 0.04, 0, 7); g.fill();

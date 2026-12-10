@@ -536,8 +536,8 @@ const MODE = {
         g.restore();
         g.fillStyle = '#0a0808'; g.beginPath(); g.arc(cx, cy, 3 * DPR, 0, 7); g.fill();
         g.fillStyle = 'rgba(255,255,255,0.92)'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.font = `700 ${Math.round(r0 * 0.42)}px "DM Sans", system-ui, sans-serif`; g.fillText(d.k.toUpperCase(), cx, cy - r0 * 0.3);
-        g.font = `600 ${Math.round(r0 * 0.2)}px "DM Sans", system-ui, sans-serif`; g.fillText(d.bpm ? (d.bpm * X.eff(d)).toFixed(0) + ' BPM' : '', cx, cy + r0 * 0.36);
+        g.font = `700 ${Math.round(r0 * 0.42)}px Inter, system-ui, sans-serif`; g.fillText(d.k.toUpperCase(), cx, cy - r0 * 0.3);
+        g.font = `600 ${Math.round(r0 * 0.2)}px Inter, system-ui, sans-serif`; g.fillText(d.bpm ? (d.bpm * X.eff(d)).toFixed(0) + ' BPM' : '', cx, cy + r0 * 0.36);
         const prog = d.buffer ? Math.min(1, X.pos(d) / d.buffer.duration) : 0;
         g.strokeStyle = rgba(pl.high, 0.75); g.lineWidth = 2.5 * DPR; g.beginPath(); g.arc(cx, cy, R * 1.07, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2); g.stroke();
         // tone arm: the needle moves inwards as the song plays
@@ -584,7 +584,7 @@ const MODE = {
         pts.forEach((p) => { const z = (p.zA * sg + 1) / 2, sz = (8 + z * 18) * DPR * (1 + B.pulse * 0.35) * (0.6 + DK[i].w * 0.6); g.globalAlpha = 0.25 + z * 0.75; g.drawImage(SPRD[i], p.x - sz / 2, p[key] - sz / 2, sz, sz); });
       });
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-      g.font = `700 ${Math.round(13 * DPR)}px "DM Sans", system-ui, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.font = `700 ${Math.round(13 * DPR)}px Inter, system-ui, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle';
       g.fillStyle = rgba(cA, 0.95); g.fillText('A', 10 * DPR, pts[0].yA); g.fillStyle = rgba(cB, 0.95); g.fillText('B', 10 * DPR, pts[0].yB);
     },
   },
@@ -677,7 +677,7 @@ function overlay() {
   const s = DPR, x0 = W - 128 * s, y0 = H - 66 * s, hs = [5, 9, 14, 20, 14, 9, 5];
   g.globalAlpha = 0.55; g.fillStyle = '#fff';
   hs.forEach((h, i) => g.fillRect(x0 + i * 4 * s, y0 - h * s, 2.6 * s, h * s));
-  g.font = `600 ${Math.round(11 * s)}px "DM Sans", system-ui, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.font = `600 ${Math.round(11 * s)}px Inter, system-ui, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillText('Made with D·MIX', x0 + 32 * s, y0 - 3 * s); g.globalAlpha = 1;
 }
 /* Pro styles: a 20-second preview, then a soft lock with a free-trial offer */

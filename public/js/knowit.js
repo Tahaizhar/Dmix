@@ -236,7 +236,7 @@ function drawMap() {
   g.clearRect(0, 0, w, h);
   r.sections.forEach((s) => { const x0 = s.t0 / r.dur * w, x1 = s.t1 / r.dur * w; g.fillStyle = SEC_COL[s.name] + '33'; g.fillRect(x0, 0, x1 - x0, h); });
   r.barE.forEach((v, i) => { const t = r.barStart + i * r.barLen, x = t / r.dur * w, sec = r.sections.find((s) => t >= s.t0 && t < s.t1) || r.sections[0], bh = Math.max(2, v * h * 0.8); g.fillStyle = SEC_COL[sec.name]; g.fillRect(x, (h - bh) / 2, Math.max(1, bw * 0.75), bh); });
-  g.fillStyle = css.getPropertyValue('--quiet') || '#999'; g.font = `${11 * (window.devicePixelRatio || 1)}px DM Sans, sans-serif`;
+  g.fillStyle = css.getPropertyValue('--quiet') || '#999'; g.font = `${11 * (window.devicePixelRatio || 1)}px Inter, sans-serif`;
   for (let i = 0; i < n; i += 8) { const x = (r.barStart + i * r.barLen) / r.dur * w; g.fillRect(x, h - 6, 1, 6); g.fillText(String(i + 1), x + 2, h - 2); }
 }
 function report() {

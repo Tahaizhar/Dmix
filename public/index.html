@@ -7,7 +7,7 @@
 <title>D·MIX – Do it yourself</title>
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/dmix.css">
 <style>
 /* VOICE: a club flyer that is also a product page: loud headline, calm details
@@ -23,9 +23,9 @@
 @media(max-width:640px){.nav nav a.hide-s{display:none}}
 .hero{position:relative;overflow:hidden;padding:clamp(36px,5vw,72px) max(4vw,14px) 0;background:radial-gradient(70% 60% at 50% 100%,rgba(128,0,32,.45),transparent 70%),var(--bg)}
 .hero .copy{max-width:860px;margin:0 auto;text-align:center;position:relative;z-index:2}
-.hero h1{font:400 clamp(44px,7.4vw,92px)/1 var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
-.hero .kicker{font:italic 20px var(--display);color:var(--brass);margin:0 0 14px}
-.hero h1 em{font-style:italic;color:var(--wine)}
+.hero h1{font:700 clamp(44px,7.4vw,92px)/1 var(--display);margin:0;text-wrap:balance;letter-spacing:-.03em}
+.hero .kicker{font:700 20px var(--display);color:var(--brass);margin:0 0 14px}
+.hero h1 em{font-style:normal;color:var(--wine)}
 .hero p{font-size:clamp(16px,2vw,19px);color:var(--hi);max-width:620px;margin:20px auto 0}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .btn.big{padding:14px 26px;font-size:17px;border-radius:12px;text-decoration:none}
@@ -34,18 +34,18 @@
 @keyframes beat{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.wall i{animation:none}}
 .chip{position:absolute;z-index:3;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--quiet);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.chip b{display:block;font:400 24px var(--display);color:var(--ink)}
+.chip b{display:block;font:700 24px var(--display);color:var(--ink)}
 .chip.c1{left:6%;bottom:58%}.chip.c2{right:6%;bottom:46%}.chip.c2 b{color:var(--wine)}
 @media(max-width:600px){.chip.c1{left:3%;bottom:70%}.chip.c2{right:3%;bottom:40%}}
 .sec{padding:clamp(36px,5vw,64px) max(4vw,14px)}
 .wrap{max-width:1180px;margin:0 auto}
-.sec h2{font:400 clamp(32px,4.2vw,50px)/1.05 var(--display);margin:0 0 12px;text-wrap:balance}
+.sec h2{font:700 clamp(32px,4.2vw,50px)/1.05 var(--display);margin:0 0 12px;text-wrap:balance}
 .sec .lead{color:var(--quiet);max-width:640px;margin:0 0 22px;font-size:17px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
 .step{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:22px}
-.step .n{font:400 48px var(--display);color:var(--burg);line-height:1}
-.step h3{margin:10px 0 6px;font:400 24px var(--display)}
+.step .n{font:700 48px var(--display);color:var(--burg);line-height:1}
+.step h3{margin:10px 0 6px;font:700 24px var(--display)}
 .step p{margin:0;color:var(--quiet)}
 .alt{background:var(--alt)}
 .src{display:flex;flex-direction:column;gap:6px}
@@ -59,8 +59,8 @@
 .sigf{border-color:var(--brass)!important;background:linear-gradient(160deg,rgba(201,166,107,.14),var(--surf) 60%)!important}
 .plan{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:24px}
 .plan.pro{border-color:var(--burg);background:linear-gradient(160deg,rgba(128,0,32,.3),var(--surf) 60%)}
-.plan h3{margin:0;font:400 26px var(--display)}
-.plan .p{font:400 42px var(--display);margin:8px 0}.plan .p small{font-size:15px;color:var(--quiet);font-weight:500}
+.plan h3{margin:0;font:700 26px var(--display)}
+.plan .p{font:700 42px var(--display);margin:8px 0}.plan .p small{font-size:15px;color:var(--quiet);font-weight:500}
 .plan ul{margin:12px 0 0;padding-left:18px;color:var(--hi)}.plan li{margin:4px 0}
 #ml .mlgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
 @media(max-width:820px){#ml .mlgrid{grid-template-columns:minmax(0,1fr)}}
@@ -75,10 +75,10 @@
 .pcard{display:flex;flex-direction:column;gap:4px;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
 .pcard:hover{border-color:var(--brass);transform:translateY(-2px)}
 .pcard .who{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
-.pcard b{font:400 22px/1.2 var(--display)}.pcard .what{color:var(--quiet);font-size:15px}.pcard .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--wine)}
+.pcard b{font:700 22px/1.2 var(--display)}.pcard .what{color:var(--quiet);font-size:15px}.pcard .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--wine)}
 .also{margin-top:16px;color:var(--quiet);text-align:center}
 .feat{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:18px}
-.feat h3{margin:0 0 6px;font:400 22px var(--display)}.feat p{margin:0;color:var(--quiet);font-size:15px}
+.feat h3{margin:0 0 6px;font:700 22px var(--display)}.feat p{margin:0;color:var(--quiet);font-size:15px}
 footer{border-top:1px solid var(--line);padding:28px max(4vw,14px);color:var(--quiet);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 footer a{color:var(--hi)}
 </style>
