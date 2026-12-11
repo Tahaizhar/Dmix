@@ -617,6 +617,12 @@ h1,h2,.hero h1,.easy-h h2,.k-head h3,.pro-card h2{letter-spacing:-.02em}
 .k-pad.hit{animation:padhit .25s ease-out}
 @keyframes padhit{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 10px transparent}}
 
+.lib-more{margin-top:10px}.lib-more summary{cursor:pointer;color:var(--muted,#a99);font-size:13px}
+.vis-make{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}.vis-make input{flex:1 1 220px;min-width:0}
+.vm-ideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vm-ideas button{all:unset;cursor:pointer;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px}.vm-ideas button:hover{border-color:var(--brass)}
+.vm-item{display:inline-flex;align-items:center}.vm-x{all:unset;cursor:pointer;padding:0 8px;opacity:.6;font-size:16px}.vm-x:hover{opacity:1}
+#vm-mine .btn[aria-pressed=true]{border-color:var(--brass)}
+
 
 /* VOICE: a club flyer that is also a product page: loud headline, calm details
    IDEA: the equalizer wall behind the DJ booth, bars pulsing to the beat
@@ -881,10 +887,15 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
 <section class="card vis-card" aria-label="See Blend" id="visuals">
     <div class="dh"><h2>See Blend</h2><span class="small" id="vis-now">Play a song to start the visuals</span></div>
     <div class="vis-groups" id="vis-modes" role="tablist" aria-label="Visual style">
+      <div class="vg"><span class="vg-l">Loops</span><button class="btn sm" role="tab" data-vis="contour" aria-selected="false">Contour</button><button class="btn sm" role="tab" data-vis="tunnel" aria-selected="false">Tunnel</button><button class="btn sm" role="tab" data-vis="moire" aria-selected="false">Moiré</button><button class="btn sm" role="tab" data-vis="swirl" aria-selected="false">Swirl</button></div>
       <div class="vg"><span class="vg-l">Live art</span><button class="btn sm gm" role="tab" data-vis="genre" aria-selected="false"><span class="spark">✦</span> Genre Match</button><button class="btn sm" role="tab" data-vis="club" aria-selected="false">Techno Club</button><button class="btn sm" role="tab" data-vis="watercolor" aria-selected="false">Watercolor</button><button class="btn sm" role="tab" data-vis="ink" aria-selected="false">Ink</button><button class="btn sm" role="tab" data-vis="graffiti" aria-selected="false">Graffiti</button><button class="btn sm" role="tab" data-vis="pixel" aria-selected="false">Pixel</button><button class="btn sm" role="tab" data-vis="glitch" aria-selected="false">Glitch</button><button class="btn sm sig" role="tab" data-vis="oil" data-pro="1" aria-selected="false">Oil paint <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="glass" data-pro="1" aria-selected="false">Stained glass <b class="pro-tag">PRO</b></button></div>
       <div class="vg"><span class="vg-l">Classic</span><button class="btn sm" role="tab" data-vis="spectrum" aria-selected="false">Spectrum</button><button class="btn sm" role="tab" data-vis="radial" aria-selected="false">Radial</button><button class="btn sm" role="tab" data-vis="waves" aria-selected="false">Waves</button><button class="btn sm" role="tab" data-vis="water" aria-selected="false">Water</button><button class="btn sm" role="tab" data-vis="smoke" aria-selected="false">Smoke</button></div>
       <div class="vg"><span class="vg-l">Signature</span><button class="btn sm sig" role="tab" data-vis="vinyl" data-pro="1" aria-selected="false">Vinyl <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="dna" data-pro="1" aria-selected="false">Blend DNA <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="skyline" data-pro="1" aria-selected="false">Skyline <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="kaleido" data-pro="1" aria-selected="false">Kaleido <b class="pro-tag">PRO</b></button></div>
     </div>
+    <form class="vis-make" id="vis-make" autocomplete="off"><label for="vm-q" class="vg-l">Make your own</label><input id="vm-q" type="text" maxlength="120" placeholder="Describe it, e.g. slow pink waves on black"><button class="btn sm main" type="submit">Create</button></form>
+    <div class="vm-ideas small" id="vm-ideas">Try: <button type="button">slow pink waves on black</button><button type="button">fast neon tunnel</button><button type="button">thin gold spiral on navy</button><button type="button">black and white rings</button></div>
+    <p class="small" id="vm-out" aria-live="polite"></p>
+    <div class="vg" id="vm-mine"></div>
     <div class="pals" id="vis-pals" role="group" aria-label="Colours"></div>
     <div class="legend3" id="vis-legend" aria-label="Colour key"><span><i data-band="low"></i>Lows · bass</span><span><i data-band="mid"></i>Mids · voices</span><span><i data-band="high"></i>Highs · sparkle</span></div>
     <div class="vis-stage" id="vis-stage">
@@ -977,21 +988,26 @@ a.snav{color:var(--quiet);text-decoration:none;padding:10px 6px}a.snav:hover{col
     <label class="chk"><input type="checkbox" id="autodj" checked> Auto DJ: after each crossfade, load the next song on the free deck</label></div>
   </div>
       </section>
-      <section class="dpanel" data-panel="library" id="library" aria-label="My remix library" hidden>
-  <div class="card moments-card">
-    <div class="dh"><h2>Listen what moves you</h2><span class="small" id="moments-count"></span></div>
-    <p class="small">Tap <b>♥</b> while a song plays to keep the moment. Loop it, cut it or download it.</p>
-    <div id="moments"></div>
+      <section class="dpanel" data-panel="library" id="library" aria-label="Library" hidden>
+  <div class="card">
+    <div class="dh"><h2>Ready-made mixes</h2><span class="small">One tap to play</span></div>
+    <div class="stories" id="ready"></div>
   </div>
   <div class="card">
-    <div class="dh"><h2>My remix library</h2><span class="small" id="cur-mix">No mix open</span></div>
-    <div class="dbstats"><div><b id="db-mixes" class="num">0</b><span>mixes</span></div><div><b id="db-songs" class="num">0</b><span>songs</span></div><div><b id="db-pls" class="num">0</b><span>playlists</span></div><div><b id="db-exp" class="num">0</b><span>ML experiments</span></div><div><b id="db-mode" class="dbm">Connecting…</b><span>database</span></div></div>
+    <div class="dh"><h2>My mixes</h2><span class="small" id="cur-mix">No mix open</span></div>
     <div class="row">
-      <input type="text" id="mix-name" placeholder="Name your mix, e.g. Friday Warm-up" style="flex:1 1 240px" maxlength="60">
-      <button class="btn main" id="save-mix">Save mix</button>
+      <input type="text" id="mix-name" placeholder="Name this mix" style="flex:1 1 200px" maxlength="60" aria-label="Mix name">
+      <button class="btn main" id="save-mix">Save</button>
     </div>
-    <p class="small">Every mix keeps all its settings. Open it, swap a song, save again.</p>
     <div class="list" id="list"></div>
+    <details class="lib-more"><summary>Details</summary>
+      <div class="dbstats"><div><b id="db-mixes" class="num">0</b><span>mixes</span></div><div><b id="db-songs" class="num">0</b><span>songs</span></div><div><b id="db-pls" class="num">0</b><span>playlists</span></div><div><b id="db-exp" class="num">0</b><span>ML experiments</span></div><div><b id="db-mode" class="dbm">Connecting…</b><span>database</span></div></div>
+    </details>
+  </div>
+  <div class="card moments-card">
+    <div class="dh"><h2>Saved moments</h2><span class="small" id="moments-count"></span></div>
+    <p class="small">Tap <b>♥</b> while a song plays to keep the moment. Loop it, cut it or download it.</p>
+    <div id="moments"></div>
   </div>
       </section>
       <section class="dpanel" data-panel="know" id="know" aria-label="Know it" hidden>
@@ -2024,8 +2040,8 @@ async function loadLib() {
 }
 function renderLib() {
   const L = $('list');
-  if (!lib.length) { L.innerHTML = '<p class="empty">No saved mixes yet. Load two songs, shape them, and press Save mix.</p>'; $('cur-mix').textContent = 'No mix open'; return; }
-  L.innerHTML = lib.map((m) => `<div class="item${m.id === curId ? ' cur' : ''}"><b>${esc(m.name)}</b><span>${esc(m.decks.map((x) => x.name || 'empty').join(' + '))}</span><span>Saved ${esc(when(m.savedAt))}</span><div class="row"><button class="btn sm" data-open="${esc(m.id)}">Open</button><button class="btn sm" data-del="${esc(m.id)}">Delete</button></div></div>`).join('');
+  if (!lib.length) { L.innerHTML = '<p class="empty">Nothing saved yet. Play any mix above, then press Save.</p>'; $('cur-mix').textContent = 'No mix open'; return; }
+  L.innerHTML = lib.map((m) => `<div class="item${m.id === curId ? ' cur' : ''}"><b>${esc(m.name)}</b><span>${esc(m.decks.map((x) => x.name || 'empty').join(' + '))}</span><div class="row"><button class="btn sm main" data-open="${esc(m.id)}">▶ Play</button><button class="btn sm" data-del="${esc(m.id)}" aria-label="Delete ${esc(m.name)}">Delete</button></div></div>`).join('');
   const cur = lib.find((m) => m.id === curId); $('cur-mix').textContent = cur ? 'Open: ' + cur.name : 'No mix open';
 }
 $('save-mix').addEventListener('click', async () => {
@@ -2222,19 +2238,37 @@ const STORIES = [
   { id: 'study', title: 'Late Study', line: 'Soft beats for long thoughts.', a: 'brick', b: 'velvet', vis: 'smoke', pal: 'dmix', art: ['#3a0d1a', '#c9a66b'] },
 ];
 $('stories').innerHTML = STORIES.map((s) => `<button type="button" class="story" data-story="${s.id}" style="--s1:${s.art[0]};--s2:${s.art[1]}"><span class="story-art" aria-hidden="true"></span><b>${s.title}</b><span>${s.line}</span><em>${DEMOS.find((p) => p.id === s.a).name} + ${DEMOS.find((p) => p.id === s.b).name}</em></button>`).join('');
-async function playStory(id) {
-  const s = STORIES.find((x) => x.id === id); if (!s) return;
+/* ready-made mixes for the Library: two songs that fit, a look, one tap */
+const READY = [
+  { id: 'warehouse', title: 'Warehouse Hours', line: 'Dark, steady techno for late nights.', a: 'night', b: 'nightcall', vis: 'contour', pal: 'dmix', art: ['#111', '#9a9a9a'] },
+  { id: 'sunday', title: 'Vocal House Sunday', line: 'Warm voices over a bouncy groove.', a: 'saytwice', b: 'groove', vis: 'tunnel', pal: 'candy', art: ['#5a1840', '#f0b0c8'] },
+  { id: 'machine', title: 'Machine Voices', line: 'Robot vocals meet a pounding kick.', a: 'voices', b: 'night', vis: 'club', pal: 'neon', art: ['#200a3a', '#00e5ff'] },
+  { id: 'strut', title: 'Disco Strut', line: 'Glitter, bass guitar and a big smile.', a: 'mirror', b: 'strut', vis: 'spectrum', pal: 'gold', art: ['#4a2a08', '#f0c75e'] },
+  { id: 'afro', title: 'Afro Sunset', line: 'Warm drums as the sky turns orange.', a: 'lagos', b: 'calor', vis: 'swirl', pal: 'sunset', art: ['#8a3a12', '#ffb060'] },
+  { id: 'rainy', title: 'Rainy Window', line: 'Slow, soft and calm. Good for reading.', a: 'rain', b: 'drift', vis: 'contour', pal: 'ocean', art: ['#0d2a3a', '#8ad0e8'] },
+  { id: 'garage', title: 'Garage Tuesday', line: 'Skippy beats with a London feel.', a: 'twostep', b: 'saytwice', vis: 'moire', pal: 'candy', art: ['#2a2a40', '#c8c8ff'] },
+  { id: 'bass', title: 'Bass Pressure', line: 'Heavy wobbles and trap drums.', a: 'wobble', b: 'trapdoor', vis: 'glitch', pal: 'fire', art: ['#3a0800', '#ff6a00'] },
+  { id: 'lift', title: 'Trance Lift', line: 'Fast, bright and full of energy.', a: 'sunrise', b: 'sprint', vis: 'tunnel', pal: 'aurora', art: ['#0a3a2a', '#80c8ff'] },
+  { id: 'jungle', title: 'Jungle Run', line: 'Racing breakbeats for a quick workout.', a: 'jungle', b: 'sprint', vis: 'waves', pal: 'fire', art: ['#2a1000', '#f0a23c'] },
+  { id: 'lofi', title: 'Lo-fi Bounce', line: 'Head-nod beats with a dusty feel.', a: 'brick', b: 'rain', vis: 'ink', pal: 'velvet', art: ['#3a0d1a', '#c9a66b'] },
+  { id: 'cloud', title: 'Cloud Float', line: 'No drums to rush you. Just drift.', a: 'velvet', b: 'drift', vis: 'watercolor', pal: 'aurora', art: ['#1a3a3a', '#d0f0e0'] },
+];
+async function playPair(s) {
   ensureCtx(); decks.forEach(pause);
-  document.querySelectorAll('.story').forEach((b) => b.classList.toggle('on', b.dataset.story === id));
+  document.querySelectorAll('[data-story],[data-ready]').forEach((b) => b.classList.toggle('on', b.dataset.story === s.id || b.dataset.ready === s.id));
   status(`Loading “${s.title}”…`);
   const auto = $('autosync').checked; $('autosync').checked = false;
   await loadDemo(decks[0], s.a); await loadDemo(decks[1], s.b);
   $('autosync').checked = auto;
   setInput($('xf'), 15); play(decks[0]); play(decks[1]); doSync(decks[1]);
   if (window.DMIX && window.DMIX.visuals) { window.DMIX.visuals.setMode(s.vis); window.DMIX.visuals.setPal(s.pal); }
-  setScreen('together');
+  closeDrawer(); setScreen('together'); $('mix-name').value = s.title;
   status(`“${s.title}” is playing. Slide Blend towards B to bring in ${DEMOS.find((p) => p.id === s.b).name}.`);
 }
+const playStory = (id) => { const s = STORIES.find((x) => x.id === id); if (s) playPair(s); };
+const pairCard = (s, attr) => `<button type="button" class="story" data-${attr}="${s.id}" style="--s1:${s.art[0]};--s2:${s.art[1]}"><span class="story-art" aria-hidden="true"></span><b>${s.title}</b><span>${s.line}</span><em>${DEMOS.find((p) => p.id === s.a).name} + ${DEMOS.find((p) => p.id === s.b).name}</em></button>`;
+$('ready').innerHTML = READY.map((s) => pairCard(s, 'ready')).join('');
+$('ready').addEventListener('click', (e) => { const b = e.target.closest('[data-ready]'); if (b) playPair(READY.find((x) => x.id === b.dataset.ready)); });
 $('stories').addEventListener('click', (e) => { const b = e.target.closest('[data-story]'); if (b) playStory(b.dataset.story); });
 
 
@@ -3506,9 +3540,9 @@ if (X && document.getElementById('vis')) {
 const { decks, $ } = X;
 const cv = $('vis'), stage = $('vis-stage'), G0 = cv.getContext('2d');
 let g = G0;
-const MODES = ['genre', 'club', 'watercolor', 'ink', 'oil', 'graffiti', 'pixel', 'glitch', 'glass', 'spectrum', 'radial', 'waves', 'water', 'smoke', 'vinyl', 'dna', 'skyline', 'kaleido'];
+const MODES = ['genre', 'contour', 'tunnel', 'moire', 'swirl', 'club', 'watercolor', 'ink', 'oil', 'graffiti', 'pixel', 'glitch', 'glass', 'spectrum', 'radial', 'waves', 'water', 'smoke', 'vinyl', 'dna', 'skyline', 'kaleido'];
 const PRO_MODES = ['oil', 'glass', 'vinyl', 'dna', 'skyline', 'kaleido'];
-const NAMES = { vinyl: 'Vinyl', dna: 'Blend DNA', skyline: 'Skyline', kaleido: 'Kaleido', oil: 'Oil paint', glass: 'Stained glass', club: 'Techno Club', watercolor: 'Watercolor', ink: 'Ink', graffiti: 'Graffiti', pixel: 'Pixel', glitch: 'Glitch', genre: 'Genre Match' };
+const NAMES = { vinyl: 'Vinyl', dna: 'Blend DNA', skyline: 'Skyline', kaleido: 'Kaleido', oil: 'Oil paint', glass: 'Stained glass', club: 'Techno Club', contour: 'Contour', tunnel: 'Tunnel', moire: 'Moiré', swirl: 'Swirl', watercolor: 'Watercolor', ink: 'Ink', graffiti: 'Graffiti', pixel: 'Pixel', glitch: 'Glitch', genre: 'Genre Match' };
 const PREVIEW_MS = 20000, previewUsed = {};
 const isPro = () => !!(X.Plan && X.Plan.pro);
 let mode = 'genre'; try { mode = MODES.includes(localStorage.getItem('dmix-vis')) ? localStorage.getItem('dmix-vis') : 'genre'; } catch (e) {}
@@ -3567,7 +3601,7 @@ function readBeat() {
   B.phase = p - idx; B.bpm = d.bpm * X.eff(d); B.beat = idx % 4;
   if (idx !== B.lastIdx) {
     if (B.lastIdx !== null) { if (A.low < 0.16) B.quiet++; else { if (B.quiet >= 3 && A.low > 0.3 && performance.now() - B.lastDrop > 6000) triggerDrop(); if (A.low > 0.22) B.quiet = 0; } }
-    B.lastIdx = idx; B.pulse = 1; if (idx % 4 === 0) { B.bar = 1; if (cycle && ++barCount % 8 === 0) setPal(nextPal(), true); } MODE[mode].beat && MODE[mode].beat(idx % 4 === 0); }
+    B.lastIdx = idx; B.pulse = 1; if (idx % 4 === 0) { B.bar = 1; if (cycle && ++barCount % 4 === 0) setPal(nextPal(), true); } MODE[mode].beat && MODE[mode].beat(idx % 4 === 0); }
 }
 const spd = () => B.bpm / 120; // motion speeds scale with the tempo
 
@@ -3635,9 +3669,9 @@ function deformPoly(pts, depth, amt) {
 function polyPath(p, cx, cy, s) { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(cx + x * s, cy + y * s) : g.moveTo(cx + x * s, cy + y * s))); g.closePath(); }
 /* Genre Match: genre -> art medium + colours */
 const GL = X.GENRES || {};
-const GENRE_ART = { house: ['glass', 'candy'], techno: ['club', 'dmix'], disco: ['glass', 'candy'], afro: ['oil', 'sunset'], trance: ['watercolor', 'aurora'], hiphop: ['graffiti', 'fire'],
-  chill: ['watercolor', 'dmix'], dnb: ['glitch', 'neon'], reggaeton: ['graffiti', 'sunset'], lofi: ['ink', 'dmix'], trap: ['graffiti', 'neon'], dubstep: ['glitch', 'fire'],
-  funk: ['oil', 'sunset'], ambient: ['ink', 'aurora'], garage: ['pixel', 'candy'] };
+const GENRE_ART = { house: ['glass', 'candy'], techno: ['club', 'dmix'], disco: ['glass', 'candy'], afro: ['oil', 'sunset'], trance: ['tunnel', 'aurora'], hiphop: ['graffiti', 'fire'],
+  chill: ['contour', 'dmix'], dnb: ['glitch', 'neon'], reggaeton: ['graffiti', 'sunset'], lofi: ['ink', 'dmix'], trap: ['graffiti', 'neon'], dubstep: ['glitch', 'fire'],
+  funk: ['oil', 'sunset'], ambient: ['contour', 'dmix'], garage: ['pixel', 'candy'] };
 const FREE_ALT = { glass: 'watercolor', oil: 'graffiti' };
 function genreOf(d) {
   if (!d.buffer) return null;
@@ -3658,6 +3692,28 @@ function drawWith(m, pal, dt, ctx) {
   palKey = pal; [SPR, SPRD] = spriteSet(pal); if (ctx) g = ctx;
   try { MODE[m].draw(dt); } finally { g = g0; palKey = pk; SPR = s1; SPRD = s2; }
 }
+
+/* ---------- loop visuals: shared colours that change every 4 bars ---------- */
+const LOOP_COLS = [[[0, 0, 0], [232, 232, 232]], [[122, 22, 40], [246, 232, 210]], [[6, 10, 30], [255, 92, 170]], [[0, 0, 0], [190, 255, 60]], [[255, 120, 40], [20, 8, 6]], [[238, 236, 230], [14, 14, 18]], [[10, 30, 60], [110, 230, 255]], [[40, 0, 60], [255, 200, 70]]];
+let CUS = null; // a visual the user described in words
+const LOOPS = ['contour', 'tunnel', 'moire', 'swirl'];
+const loopList = () => (CUS && CUS.cols ? CUS.cols : LOOP_COLS);
+const LC = {
+  i: 0, from: 0, k: 1, bars: 0, idle: 0,
+  next() { if (CUS && CUS.still) return; const n = loopList().length; this.from = this.i % n; this.i = (this.i + 1) % n; this.k = 0; },
+  reset() { this.i = 0; this.from = 0; this.k = 1; this.bars = 0; },
+  beat(strong) { if (strong && ++this.bars % 4 === 0) this.next(); },
+  cols(dt) {
+    if (!A.on && (this.idle += dt) > 8) { this.idle = 0; this.next(); }
+    this.k = Math.min(1, this.k + dt / (reduce ? 0.01 : 0.8));
+    const L = loopList(), a = L[this.from % L.length], b = L[this.i % L.length], m = (x, y) => x.map((v, j) => Math.round(v + (y[j] - v) * this.k));
+    return [m(a[0], b[0]), m(a[1], b[1])];
+  },
+};
+const loopSpd = () => (reduce ? 0.25 : (0.6 + spd() * 0.25) * (CUS ? CUS.speed : 1));
+const thick = () => (CUS ? CUS.thick : 1), dens = () => (CUS ? CUS.dens : 1);
+function fillBg(c) { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = rgba(c, 1); g.fillRect(0, 0, W, H); }
+function lineStyle(c, w) { g.strokeStyle = rgba(c, 1); g.lineWidth = w * thick(); g.lineCap = 'round'; g.lineJoin = 'round'; }
 
 /* ---------- styles ---------- */
 const MODE = {
@@ -3792,6 +3848,89 @@ const MODE = {
         g.globalAlpha = alpha; g.drawImage(SPR[p.b], p.x - size / 2, p.y - size / 2, size, size); return true;
       });
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    },
+  },
+  /* ===== Loops: hypnotic line patterns. Colours change every 4 bars. ===== */
+  // Contour: thick lines that flow like a moving fingerprint. Bass swells the waves, soft bulges drift across
+  // and push the lines apart, highs add a fine shiver, and each beat kicks them.
+  contour: {
+    kick: 0, seeds: null,
+    beat(strong) { this.kick = strong ? 1 : 0.6; LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      if (!this.seeds) this.seeds = [...Array(4)].map(() => ({ a: R1() * 6.3, b: R1() * 6.3, sa: 0.07 + R1() * 0.08, sb: 0.05 + R1() * 0.07 }));
+      const gap = 17 * DPR * dens(), n = Math.ceil(H / gap) + 6, step = 7 * DPR, tt = t * loopSpd();
+      const amp = gap * (0.9 + A.low * 2.6 + this.kick * 0.9), fine = A.high * gap * 0.22, sc = 1 / (W + H);
+      const blobs = this.seeds.map((q, i) => ({ x: W * (0.5 + 0.42 * Math.sin(tt * q.sa * 6 + q.a)), y: H * (0.5 + 0.42 * Math.cos(tt * q.sb * 6 + q.b)),
+        r2: Math.pow(Math.min(W, H) * (0.16 + 0.05 * i + A.mid * 0.08), 2), k: (i % 2 ? -1 : 1) * gap * (2.2 + A.mid * 3) }));
+      lineStyle(fg, gap * (0.46 + A.level * 0.08));
+      for (let j = -3; j < n; j++) {
+        const y0 = j * gap; g.beginPath();
+        for (let x = -step, k = 0; x <= W + step; x += step, k++) {
+          const u = x * sc * 9, v = y0 * sc * 9;
+          let dy = amp * (Math.sin(u * 1.7 + tt * 0.9 + Math.sin(v * 2.3 - tt * 0.5) * 2.2) * 0.55 + Math.sin(v * 3.1 + u * 0.8 - tt * 0.7) * 0.45);
+          for (const b of blobs) { const dx = x - b.x, dyb = y0 - b.y; dy += b.k * Math.exp(-(dx * dx + dyb * dyb) / b.r2) * Math.sin(dx * 0.012 / DPR + tt); }
+          if (fine) dy += fine * Math.sin(x * 0.11 / DPR + tt * 9 + j);
+          k ? g.lineTo(x, y0 + dy) : g.moveTo(x, y0 + dy);
+        }
+        g.stroke();
+      }
+      this.kick *= Math.pow(0.04, dt);
+    },
+  },
+  // Tunnel: wobbly rings flow out from the centre towards you; the kick pushes the next ring out.
+  tunnel: {
+    z: 0, kick: 0,
+    beat(strong) { this.kick = strong ? 1 : 0.6; LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      this.z += dt * loopSpd() * (0.35 + A.low * 0.6 + this.kick * 0.8);
+      const cx = W / 2 + Math.sin(t * 0.31) * W * 0.06, cy = H / 2 + Math.cos(t * 0.23) * H * 0.06, maxR = Math.hypot(W, H) * 0.6, N = Math.round(22 / dens()), seg = 90;
+      for (let i = N; i >= 0; i--) {
+        const f = (i + (this.z % 1)) / N, r = Math.pow(f, 1.8) * maxR; if (r < 2) continue;
+        lineStyle(fg, Math.max(1, r * 0.06 + 2 * DPR)); g.beginPath();
+        for (let k = 0; k <= seg; k++) {
+          const a = k / seg * 6.2832, w = 1 + 0.08 * Math.sin(a * 3 + t * 0.8 + i * 0.5) * (1 + A.mid * 2) + 0.03 * Math.sin(a * 11 - t * 3) * A.high * 3;
+          const x = cx + Math.cos(a) * r * w, y = cy + Math.sin(a) * r * w * 0.92;
+          k ? g.lineTo(x, y) : g.moveTo(x, y);
+        }
+        g.stroke();
+      }
+      this.kick *= Math.pow(0.05, dt);
+    },
+  },
+  // Moiré: two sets of rings drift over each other and make shimmering patterns that breathe with the bass.
+  moire: {
+    beat(strong) { LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      const tt = t * loopSpd(), gap = (13 + A.low * 6) * DPR * dens(), maxR = Math.hypot(W, H) * 0.75;
+      const ctr = [[W * (0.5 + 0.22 * Math.sin(tt * 0.21)), H * (0.5 + 0.2 * Math.cos(tt * 0.17))], [W * (0.5 + 0.22 * Math.sin(tt * 0.19 + 2.4)), H * (0.5 + 0.2 * Math.cos(tt * 0.23 + 1.1))]];
+      lineStyle(fg, gap * (0.42 + B.pulse * 0.12));
+      ctr.forEach(([x, y], c) => {
+        const off = ((tt * (c ? -9 : 9) * DPR) % gap + gap) % gap;
+        g.globalAlpha = c ? 0.9 : 1;
+        for (let r = off; r < maxR; r += gap) { g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.stroke(); }
+      });
+      g.globalAlpha = 1;
+    },
+  },
+  // Swirl: bands twist into a slow spiral; the mids tighten it, the beat gives it a turn.
+  swirl: {
+    rot: 0, kick: 0,
+    beat(strong) { this.kick = strong ? 1 : 0.5; LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      this.rot += dt * loopSpd() * (0.25 + this.kick * 1.2); this.kick *= Math.pow(0.05, dt);
+      const cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.6, arms = Math.max(3, Math.round(9 / dens())), twist = 3.2 + A.mid * 3 + Math.sin(t * 0.2) * 0.8;
+      g.fillStyle = rgba(fg, 1);
+      for (let k = 0; k < arms; k++) {
+        const a0 = k / arms * 6.2832 + this.rot, wdt = 6.2832 / arms * Math.min(0.85, (0.46 + A.level * 0.1) * thick());
+        g.beginPath();
+        for (let r = 0; r <= maxR; r += 8 * DPR) { const a = a0 + twist * r / maxR + Math.sin(r * 0.01 / DPR - t) * 0.15 * (1 + A.low); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+        for (let r = maxR; r >= 0; r -= 8 * DPR) { const a = a0 + wdt + twist * r / maxR + Math.sin(r * 0.01 / DPR - t) * 0.15 * (1 + A.low); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+        g.closePath(); g.fill();
+      }
     },
   },
   /* ===== Live art: the music painted in different media ===== */
@@ -4266,7 +4405,8 @@ $('vis-pals').innerHTML = PAL_KEYS.map((k) => { const p = PALS[k], sw = p.hue ? 
   + '<button type="button" data-pal="cycle" aria-pressed="false"><i class="cyc"></i>Cycle</button>';
 document.querySelectorAll('#vis-pals button').forEach((b) => b.addEventListener('click', () => setPal(b.dataset.pal)));
 setPal(cycle ? 'cycle' : palKey);
-function setMode(m) {
+function setMode(m, keep) {
+  if (!keep && CUS) { CUS = null; LC.reset(); renderMine(); }
   if (PRO_MODES.includes(m) && !isPro()) {
     previewEnd = previewUsed[m] ? 0 : performance.now() + PREVIEW_MS; previewUsed[m] = true;
     $('vl-h').textContent = `Keep watching ${NAMES[m]} with Pro`;
@@ -4293,13 +4433,84 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'c' || e.key === 'C') { setPal(nextPal()); }
   if ((e.key === 'f' || e.key === 'F') && (visible || document.fullscreenElement)) fullscreen();
 });
+
+/* ---------- make your own: describe a visual in words ---------- */
+const COLW = { black: [0, 0, 0], white: [240, 240, 240], grey: [130, 130, 130], gray: [130, 130, 130], silver: [190, 192, 200], red: [220, 30, 40], burgundy: [122, 22, 40], wine: [110, 18, 40],
+  pink: [255, 105, 180], magenta: [255, 0, 170], purple: [130, 40, 200], violet: [150, 80, 240], lilac: [200, 160, 240], blue: [40, 90, 230], navy: [10, 25, 70], cyan: [0, 220, 255],
+  turquoise: [40, 220, 200], teal: [0, 140, 140], green: [40, 200, 90], lime: [190, 255, 60], mint: [150, 255, 200], yellow: [255, 225, 40], gold: [230, 180, 70], orange: [255, 130, 30],
+  cream: [246, 232, 210], beige: [225, 205, 170], brown: [110, 60, 30], peach: [255, 180, 140] };
+const THEMES = { sunset: [[[60, 10, 60], [255, 130, 50]], [[255, 120, 60], [60, 10, 60]], [[120, 20, 80], [255, 210, 120]]], ocean: [[[5, 25, 60], [90, 210, 255]], [[0, 90, 140], [210, 250, 255]]],
+  neon: [[[5, 0, 20], [255, 0, 170]], [[5, 0, 20], [0, 229, 255]], [[5, 0, 20], [200, 255, 60]]], fire: [[[30, 0, 0], [255, 110, 0]], [[255, 90, 0], [40, 0, 0]], [[120, 0, 0], [255, 220, 90]]],
+  ice: [[[230, 245, 255], [30, 90, 160]], [[10, 40, 80], [210, 240, 255]]], forest: [[[10, 35, 20], [140, 220, 120]], [[40, 80, 30], [230, 240, 200]]], vaporwave: [[[40, 10, 70], [255, 120, 220]], [[20, 220, 230], [70, 10, 90]]],
+  luxury: [[[10, 10, 10], [230, 180, 70]], [[90, 15, 35], [240, 210, 150]]], night: [[[0, 0, 10], [120, 140, 255]], [[10, 10, 40], [230, 230, 255]]], candy: [[[255, 190, 220], [120, 40, 160]], [[150, 220, 255], [255, 80, 160]]] };
+const PAT = [[/\b(contour|line|lines|wave|waves|wavy|stripe|stripes|fingerprint|zebra|flow|flowing|ripple)/, 'contour'], [/\b(tunnel|ring|rings|circle|circles|portal|vortex tunnel|hypno)/, 'tunnel'],
+  [/\b(moir\w*|interference|grid|mesh|net|optical)/, 'moire'], [/\b(spiral|swirl|twist|vortex|whirl|galaxy)/, 'swirl'], [/\b(laser|club|rave|warehouse|crowd|strobe)/, 'club'], [/\b(watercolou?r|paint|wash)/, 'watercolor'],
+  [/\b(ink|drop)/, 'ink'], [/\b(graffiti|spray|street)/, 'graffiti'], [/\b(pixel|8.?bit|retro game)/, 'pixel'], [/\b(glitch|broken|vhs)/, 'glitch'], [/\b(smoke|fog|mist|cloud)/, 'smoke'],
+  [/\b(water|ocean wave|liquid|pool)/, 'water'], [/\b(bars|equali[sz]er|spectrum)/, 'spectrum'], [/\b(vinyl|record)/, 'vinyl'], [/\b(city|skyline|buildings)/, 'skyline'], [/\b(kaleido|mandala|mirror)/, 'kaleido']];
+const THEME_PAL = { sunset: 'sunset', ocean: 'ocean', neon: 'neon', fire: 'fire', ice: 'ocean', forest: 'aurora', vaporwave: 'candy', luxury: 'gold', night: 'ocean', candy: 'candy' };
+function understand(q) {
+  const t0 = q.toLowerCase(), words = t0.match(/[a-z]+/g) || [], said = [];
+  let mode = null; for (const [re, m] of PAT) if (re.test(t0)) { mode = m; break; }
+  if (!mode) mode = 'contour';
+  const cols = []; words.forEach((w) => { if (COLW[w] && !cols.some((c) => c.w === w)) cols.push({ w, c: COLW[w] }); });
+  const theme = Object.keys(THEMES).find((k) => words.includes(k) || (k === 'ice' && words.includes('icy')));
+  const still = /\b(static|one colou?r|single colou?r|no (colou?r )?change|keep the colou?rs?|don.?t change)/.test(t0);
+  let pairs;
+  if (/(black and white|monochrome|\bb ?& ?w\b)/.test(t0)) { pairs = [[[0, 0, 0], [235, 235, 235]], [[235, 235, 235], [0, 0, 0]]]; said.push('black and white'); }
+  else if (cols.length >= 2) {
+    const onBg = t0.match(/on (an? )?([a-z]+)( background)?/); let fg = cols[0].c, bg = cols[1].c;
+    if (onBg && COLW[onBg[2]]) { bg = COLW[onBg[2]]; const f = cols.find((c) => c.w !== onBg[2]); if (f) fg = f.c; }
+    pairs = [[bg, fg], [fg, bg]]; said.push(`${cols.find((c) => c.c === fg).w} on ${cols.find((c) => c.c === bg).w}`);
+    if (cols.length > 2) cols.slice(2).forEach((c) => pairs.push([bg, c.c]));
+  } else if (cols.length === 1) {
+    const light = /\b(light|bright|white background|pastel)/.test(t0), bg = light ? [240, 238, 232] : [0, 0, 0];
+    pairs = [[bg, cols[0].c], [cols[0].c, bg]]; said.push(`${cols[0].w} on ${light ? 'white' : 'black'}`);
+  } else if (theme) { pairs = THEMES[theme]; said.push(theme + ' colours'); }
+  const speed = /\b(slow|calm|chill|relax|soft|gentle|lazy|dreamy)/.test(t0) ? 0.55 : /\b(fast|hard|intense|crazy|wild|energetic|hyper|rave)/.test(t0) ? 1.6 : 1;
+  const th = /\b(thin|fine|delicate|hairline)/.test(t0) ? 0.55 : /\b(thick|bold|fat|heavy|chunky)/.test(t0) ? 1.5 : 1;
+  const de = /\b(dense|many|tight|busy|lots)/.test(t0) ? 0.7 : /\b(sparse|few|wide|minimal|simple)/.test(t0) ? 1.45 : 1;
+  if (speed !== 1) said.push(speed < 1 ? 'slow' : 'fast'); if (th !== 1) said.push(th < 1 ? 'thin' : 'thick'); if (de !== 1) said.push(de < 1 ? 'dense' : 'spacious');
+  const pal = theme ? THEME_PAL[theme] : null;
+  return { mode, cols: pairs || null, still: still || (pairs && pairs.length < 2), speed, thick: th, dens: de, pal, said, guessed: !PAT.some(([re]) => re.test(t0)) };
+}
+let mine = []; try { mine = JSON.parse(localStorage.getItem('dmix-myvis') || '[]'); } catch (e) {}
+const saveMine = () => { try { localStorage.setItem('dmix-myvis', JSON.stringify(mine.slice(0, 12))); } catch (e) {} };
+function describe(sp) {
+  const loop = LOOPS.includes(sp.mode);
+  return [NAMES[sp.mode] || sp.mode[0].toUpperCase() + sp.mode.slice(1), ...sp.said, loop ? (sp.still ? 'colours stay' : 'colours change every 4 bars') : ''].filter(Boolean).join(' · ');
+}
+function applyMine(v) {
+  const sp = v.spec;
+  if (PRO_MODES.includes(sp.mode) && !isPro()) { setMode(sp.mode); return; }
+  CUS = { cols: sp.cols, still: sp.still, speed: sp.speed, thick: sp.thick, dens: sp.dens, id: v.id }; LC.reset();
+  if (sp.pal) setPal(sp.pal, true);
+  setMode(sp.mode, true); renderMine();
+  $('vm-out').textContent = 'Now showing: ' + describe(sp) + (sp.guessed ? '. I did not catch a pattern word, so I picked Contour.' : '');
+}
+function renderMine() {
+  const el = $('vm-mine'); if (!el) return;
+  el.innerHTML = mine.length ? '<span class="vg-l">Mine</span>' + mine.map((v) => `<span class="vm-item"><button class="btn sm" type="button" data-mine="${v.id}" aria-pressed="${!!(CUS && CUS.id === v.id)}" title="${X.esc(v.q)}">${X.esc(v.q.length > 26 ? v.q.slice(0, 25) + '…' : v.q)}</button><button class="vm-x" type="button" data-mine-del="${v.id}" aria-label="Delete ${X.esc(v.q)}">×</button></span>`).join('') : '';
+}
+$('vis-make').addEventListener('submit', (e) => {
+  e.preventDefault(); const q = $('vm-q').value.trim().slice(0, 120); if (!q) { $('vm-q').focus(); return; }
+  const v = { id: 'v' + Date.now().toString(36), q, spec: understand(q) };
+  mine = [v, ...mine.filter((m) => m.q.toLowerCase() !== q.toLowerCase())].slice(0, 12); saveMine();
+  applyMine(v); $('vm-q').value = '';
+});
+$('vm-mine').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-mine-del]'), b = e.target.closest('[data-mine]');
+  if (d) { mine = mine.filter((m) => m.id !== d.dataset.mineDel); saveMine(); if (CUS && CUS.id === d.dataset.mineDel) { CUS = null; LC.reset(); } renderMine(); return; }
+  if (b) { const v = mine.find((m) => m.id === b.dataset.mine); if (v) applyMine(v); }
+});
+document.querySelectorAll('#vm-ideas button').forEach((b) => b.addEventListener('click', () => { $('vm-q').value = b.textContent; $('vis-make').requestSubmit(); }));
+renderMine();
 $('vl-trial').addEventListener('click', () => { if (X.startPro) X.startPro('trial'); });
 $('vl-plans').addEventListener('click', () => X.upsell && X.upsell('visuals'));
 $('vl-back').addEventListener('click', () => setMode('spectrum'));
 window.addEventListener('dmix-plan', () => { makeSprites(); if (P().pro && !isPro()) setPal('dmix', true); gate(); });
 setMode(mode);
 requestAnimationFrame(loop);
-X.visuals = { setMode, setPal, get mode() { return mode; }, get palette() { return cycle ? 'cycle' : palKey; } };
+X.visuals = { setMode, setPal, understand, get mode() { return mode; }, get palette() { return cycle ? 'cycle' : palKey; } };
 }
 }
 
