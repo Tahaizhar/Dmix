@@ -7,9 +7,9 @@ if (X && document.getElementById('vis')) {
 const { decks, $ } = X;
 const cv = $('vis'), stage = $('vis-stage'), G0 = cv.getContext('2d');
 let g = G0;
-const MODES = ['genre', 'club', 'watercolor', 'ink', 'oil', 'graffiti', 'pixel', 'glitch', 'glass', 'spectrum', 'radial', 'waves', 'water', 'smoke', 'vinyl', 'dna', 'skyline', 'kaleido'];
+const MODES = ['genre', 'contour', 'tunnel', 'moire', 'swirl', 'club', 'watercolor', 'ink', 'oil', 'graffiti', 'pixel', 'glitch', 'glass', 'spectrum', 'radial', 'waves', 'water', 'smoke', 'vinyl', 'dna', 'skyline', 'kaleido'];
 const PRO_MODES = ['oil', 'glass', 'vinyl', 'dna', 'skyline', 'kaleido'];
-const NAMES = { vinyl: 'Vinyl', dna: 'Blend DNA', skyline: 'Skyline', kaleido: 'Kaleido', oil: 'Oil paint', glass: 'Stained glass', club: 'Techno Club', watercolor: 'Watercolor', ink: 'Ink', graffiti: 'Graffiti', pixel: 'Pixel', glitch: 'Glitch', genre: 'Genre Match' };
+const NAMES = { vinyl: 'Vinyl', dna: 'Blend DNA', skyline: 'Skyline', kaleido: 'Kaleido', oil: 'Oil paint', glass: 'Stained glass', club: 'Techno Club', contour: 'Contour', tunnel: 'Tunnel', moire: 'Moiré', swirl: 'Swirl', watercolor: 'Watercolor', ink: 'Ink', graffiti: 'Graffiti', pixel: 'Pixel', glitch: 'Glitch', genre: 'Genre Match' };
 const PREVIEW_MS = 20000, previewUsed = {};
 const isPro = () => !!(X.Plan && X.Plan.pro);
 let mode = 'genre'; try { mode = MODES.includes(localStorage.getItem('dmix-vis')) ? localStorage.getItem('dmix-vis') : 'genre'; } catch (e) {}
@@ -68,7 +68,7 @@ function readBeat() {
   B.phase = p - idx; B.bpm = d.bpm * X.eff(d); B.beat = idx % 4;
   if (idx !== B.lastIdx) {
     if (B.lastIdx !== null) { if (A.low < 0.16) B.quiet++; else { if (B.quiet >= 3 && A.low > 0.3 && performance.now() - B.lastDrop > 6000) triggerDrop(); if (A.low > 0.22) B.quiet = 0; } }
-    B.lastIdx = idx; B.pulse = 1; if (idx % 4 === 0) { B.bar = 1; if (cycle && ++barCount % 8 === 0) setPal(nextPal(), true); } MODE[mode].beat && MODE[mode].beat(idx % 4 === 0); }
+    B.lastIdx = idx; B.pulse = 1; if (idx % 4 === 0) { B.bar = 1; if (cycle && ++barCount % 4 === 0) setPal(nextPal(), true); } MODE[mode].beat && MODE[mode].beat(idx % 4 === 0); }
 }
 const spd = () => B.bpm / 120; // motion speeds scale with the tempo
 
@@ -136,9 +136,9 @@ function deformPoly(pts, depth, amt) {
 function polyPath(p, cx, cy, s) { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(cx + x * s, cy + y * s) : g.moveTo(cx + x * s, cy + y * s))); g.closePath(); }
 /* Genre Match: genre -> art medium + colours */
 const GL = X.GENRES || {};
-const GENRE_ART = { house: ['glass', 'candy'], techno: ['club', 'dmix'], disco: ['glass', 'candy'], afro: ['oil', 'sunset'], trance: ['watercolor', 'aurora'], hiphop: ['graffiti', 'fire'],
-  chill: ['watercolor', 'dmix'], dnb: ['glitch', 'neon'], reggaeton: ['graffiti', 'sunset'], lofi: ['ink', 'dmix'], trap: ['graffiti', 'neon'], dubstep: ['glitch', 'fire'],
-  funk: ['oil', 'sunset'], ambient: ['ink', 'aurora'], garage: ['pixel', 'candy'] };
+const GENRE_ART = { house: ['glass', 'candy'], techno: ['club', 'dmix'], disco: ['glass', 'candy'], afro: ['oil', 'sunset'], trance: ['tunnel', 'aurora'], hiphop: ['graffiti', 'fire'],
+  chill: ['contour', 'dmix'], dnb: ['glitch', 'neon'], reggaeton: ['graffiti', 'sunset'], lofi: ['ink', 'dmix'], trap: ['graffiti', 'neon'], dubstep: ['glitch', 'fire'],
+  funk: ['oil', 'sunset'], ambient: ['contour', 'dmix'], garage: ['pixel', 'candy'] };
 const FREE_ALT = { glass: 'watercolor', oil: 'graffiti' };
 function genreOf(d) {
   if (!d.buffer) return null;
@@ -159,6 +159,28 @@ function drawWith(m, pal, dt, ctx) {
   palKey = pal; [SPR, SPRD] = spriteSet(pal); if (ctx) g = ctx;
   try { MODE[m].draw(dt); } finally { g = g0; palKey = pk; SPR = s1; SPRD = s2; }
 }
+
+/* ---------- loop visuals: shared colours that change every 4 bars ---------- */
+const LOOP_COLS = [[[0, 0, 0], [232, 232, 232]], [[122, 22, 40], [246, 232, 210]], [[6, 10, 30], [255, 92, 170]], [[0, 0, 0], [190, 255, 60]], [[255, 120, 40], [20, 8, 6]], [[238, 236, 230], [14, 14, 18]], [[10, 30, 60], [110, 230, 255]], [[40, 0, 60], [255, 200, 70]]];
+let CUS = null; // a visual the user described in words
+const LOOPS = ['contour', 'tunnel', 'moire', 'swirl'];
+const loopList = () => (CUS && CUS.cols ? CUS.cols : LOOP_COLS);
+const LC = {
+  i: 0, from: 0, k: 1, bars: 0, idle: 0,
+  next() { if (CUS && CUS.still) return; const n = loopList().length; this.from = this.i % n; this.i = (this.i + 1) % n; this.k = 0; },
+  reset() { this.i = 0; this.from = 0; this.k = 1; this.bars = 0; },
+  beat(strong) { if (strong && ++this.bars % 4 === 0) this.next(); },
+  cols(dt) {
+    if (!A.on && (this.idle += dt) > 8) { this.idle = 0; this.next(); }
+    this.k = Math.min(1, this.k + dt / (reduce ? 0.01 : 0.8));
+    const L = loopList(), a = L[this.from % L.length], b = L[this.i % L.length], m = (x, y) => x.map((v, j) => Math.round(v + (y[j] - v) * this.k));
+    return [m(a[0], b[0]), m(a[1], b[1])];
+  },
+};
+const loopSpd = () => (reduce ? 0.25 : (0.6 + spd() * 0.25) * (CUS ? CUS.speed : 1));
+const thick = () => (CUS ? CUS.thick : 1), dens = () => (CUS ? CUS.dens : 1);
+function fillBg(c) { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = rgba(c, 1); g.fillRect(0, 0, W, H); }
+function lineStyle(c, w) { g.strokeStyle = rgba(c, 1); g.lineWidth = w * thick(); g.lineCap = 'round'; g.lineJoin = 'round'; }
 
 /* ---------- styles ---------- */
 const MODE = {
@@ -293,6 +315,89 @@ const MODE = {
         g.globalAlpha = alpha; g.drawImage(SPR[p.b], p.x - size / 2, p.y - size / 2, size, size); return true;
       });
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    },
+  },
+  /* ===== Loops: hypnotic line patterns. Colours change every 4 bars. ===== */
+  // Contour: thick lines that flow like a moving fingerprint. Bass swells the waves, soft bulges drift across
+  // and push the lines apart, highs add a fine shiver, and each beat kicks them.
+  contour: {
+    kick: 0, seeds: null,
+    beat(strong) { this.kick = strong ? 1 : 0.6; LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      if (!this.seeds) this.seeds = [...Array(4)].map(() => ({ a: R1() * 6.3, b: R1() * 6.3, sa: 0.07 + R1() * 0.08, sb: 0.05 + R1() * 0.07 }));
+      const gap = 17 * DPR * dens(), n = Math.ceil(H / gap) + 6, step = 7 * DPR, tt = t * loopSpd();
+      const amp = gap * (0.9 + A.low * 2.6 + this.kick * 0.9), fine = A.high * gap * 0.22, sc = 1 / (W + H);
+      const blobs = this.seeds.map((q, i) => ({ x: W * (0.5 + 0.42 * Math.sin(tt * q.sa * 6 + q.a)), y: H * (0.5 + 0.42 * Math.cos(tt * q.sb * 6 + q.b)),
+        r2: Math.pow(Math.min(W, H) * (0.16 + 0.05 * i + A.mid * 0.08), 2), k: (i % 2 ? -1 : 1) * gap * (2.2 + A.mid * 3) }));
+      lineStyle(fg, gap * (0.46 + A.level * 0.08));
+      for (let j = -3; j < n; j++) {
+        const y0 = j * gap; g.beginPath();
+        for (let x = -step, k = 0; x <= W + step; x += step, k++) {
+          const u = x * sc * 9, v = y0 * sc * 9;
+          let dy = amp * (Math.sin(u * 1.7 + tt * 0.9 + Math.sin(v * 2.3 - tt * 0.5) * 2.2) * 0.55 + Math.sin(v * 3.1 + u * 0.8 - tt * 0.7) * 0.45);
+          for (const b of blobs) { const dx = x - b.x, dyb = y0 - b.y; dy += b.k * Math.exp(-(dx * dx + dyb * dyb) / b.r2) * Math.sin(dx * 0.012 / DPR + tt); }
+          if (fine) dy += fine * Math.sin(x * 0.11 / DPR + tt * 9 + j);
+          k ? g.lineTo(x, y0 + dy) : g.moveTo(x, y0 + dy);
+        }
+        g.stroke();
+      }
+      this.kick *= Math.pow(0.04, dt);
+    },
+  },
+  // Tunnel: wobbly rings flow out from the centre towards you; the kick pushes the next ring out.
+  tunnel: {
+    z: 0, kick: 0,
+    beat(strong) { this.kick = strong ? 1 : 0.6; LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      this.z += dt * loopSpd() * (0.35 + A.low * 0.6 + this.kick * 0.8);
+      const cx = W / 2 + Math.sin(t * 0.31) * W * 0.06, cy = H / 2 + Math.cos(t * 0.23) * H * 0.06, maxR = Math.hypot(W, H) * 0.6, N = Math.round(22 / dens()), seg = 90;
+      for (let i = N; i >= 0; i--) {
+        const f = (i + (this.z % 1)) / N, r = Math.pow(f, 1.8) * maxR; if (r < 2) continue;
+        lineStyle(fg, Math.max(1, r * 0.06 + 2 * DPR)); g.beginPath();
+        for (let k = 0; k <= seg; k++) {
+          const a = k / seg * 6.2832, w = 1 + 0.08 * Math.sin(a * 3 + t * 0.8 + i * 0.5) * (1 + A.mid * 2) + 0.03 * Math.sin(a * 11 - t * 3) * A.high * 3;
+          const x = cx + Math.cos(a) * r * w, y = cy + Math.sin(a) * r * w * 0.92;
+          k ? g.lineTo(x, y) : g.moveTo(x, y);
+        }
+        g.stroke();
+      }
+      this.kick *= Math.pow(0.05, dt);
+    },
+  },
+  // Moiré: two sets of rings drift over each other and make shimmering patterns that breathe with the bass.
+  moire: {
+    beat(strong) { LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      const tt = t * loopSpd(), gap = (13 + A.low * 6) * DPR * dens(), maxR = Math.hypot(W, H) * 0.75;
+      const ctr = [[W * (0.5 + 0.22 * Math.sin(tt * 0.21)), H * (0.5 + 0.2 * Math.cos(tt * 0.17))], [W * (0.5 + 0.22 * Math.sin(tt * 0.19 + 2.4)), H * (0.5 + 0.2 * Math.cos(tt * 0.23 + 1.1))]];
+      lineStyle(fg, gap * (0.42 + B.pulse * 0.12));
+      ctr.forEach(([x, y], c) => {
+        const off = ((tt * (c ? -9 : 9) * DPR) % gap + gap) % gap;
+        g.globalAlpha = c ? 0.9 : 1;
+        for (let r = off; r < maxR; r += gap) { g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.stroke(); }
+      });
+      g.globalAlpha = 1;
+    },
+  },
+  // Swirl: bands twist into a slow spiral; the mids tighten it, the beat gives it a turn.
+  swirl: {
+    rot: 0, kick: 0,
+    beat(strong) { this.kick = strong ? 1 : 0.5; LC.beat(strong); },
+    draw(dt) {
+      const [bg, fg] = LC.cols(dt); fillBg(bg);
+      this.rot += dt * loopSpd() * (0.25 + this.kick * 1.2); this.kick *= Math.pow(0.05, dt);
+      const cx = W / 2, cy = H / 2, maxR = Math.hypot(W, H) * 0.6, arms = Math.max(3, Math.round(9 / dens())), twist = 3.2 + A.mid * 3 + Math.sin(t * 0.2) * 0.8;
+      g.fillStyle = rgba(fg, 1);
+      for (let k = 0; k < arms; k++) {
+        const a0 = k / arms * 6.2832 + this.rot, wdt = 6.2832 / arms * Math.min(0.85, (0.46 + A.level * 0.1) * thick());
+        g.beginPath();
+        for (let r = 0; r <= maxR; r += 8 * DPR) { const a = a0 + twist * r / maxR + Math.sin(r * 0.01 / DPR - t) * 0.15 * (1 + A.low); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+        for (let r = maxR; r >= 0; r -= 8 * DPR) { const a = a0 + wdt + twist * r / maxR + Math.sin(r * 0.01 / DPR - t) * 0.15 * (1 + A.low); g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+        g.closePath(); g.fill();
+      }
     },
   },
   /* ===== Live art: the music painted in different media ===== */
@@ -767,7 +872,8 @@ $('vis-pals').innerHTML = PAL_KEYS.map((k) => { const p = PALS[k], sw = p.hue ? 
   + '<button type="button" data-pal="cycle" aria-pressed="false"><i class="cyc"></i>Cycle</button>';
 document.querySelectorAll('#vis-pals button').forEach((b) => b.addEventListener('click', () => setPal(b.dataset.pal)));
 setPal(cycle ? 'cycle' : palKey);
-function setMode(m) {
+function setMode(m, keep) {
+  if (!keep && CUS) { CUS = null; LC.reset(); renderMine(); }
   if (PRO_MODES.includes(m) && !isPro()) {
     previewEnd = previewUsed[m] ? 0 : performance.now() + PREVIEW_MS; previewUsed[m] = true;
     $('vl-h').textContent = `Keep watching ${NAMES[m]} with Pro`;
@@ -794,12 +900,83 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'c' || e.key === 'C') { setPal(nextPal()); }
   if ((e.key === 'f' || e.key === 'F') && (visible || document.fullscreenElement)) fullscreen();
 });
+
+/* ---------- make your own: describe a visual in words ---------- */
+const COLW = { black: [0, 0, 0], white: [240, 240, 240], grey: [130, 130, 130], gray: [130, 130, 130], silver: [190, 192, 200], red: [220, 30, 40], burgundy: [122, 22, 40], wine: [110, 18, 40],
+  pink: [255, 105, 180], magenta: [255, 0, 170], purple: [130, 40, 200], violet: [150, 80, 240], lilac: [200, 160, 240], blue: [40, 90, 230], navy: [10, 25, 70], cyan: [0, 220, 255],
+  turquoise: [40, 220, 200], teal: [0, 140, 140], green: [40, 200, 90], lime: [190, 255, 60], mint: [150, 255, 200], yellow: [255, 225, 40], gold: [230, 180, 70], orange: [255, 130, 30],
+  cream: [246, 232, 210], beige: [225, 205, 170], brown: [110, 60, 30], peach: [255, 180, 140] };
+const THEMES = { sunset: [[[60, 10, 60], [255, 130, 50]], [[255, 120, 60], [60, 10, 60]], [[120, 20, 80], [255, 210, 120]]], ocean: [[[5, 25, 60], [90, 210, 255]], [[0, 90, 140], [210, 250, 255]]],
+  neon: [[[5, 0, 20], [255, 0, 170]], [[5, 0, 20], [0, 229, 255]], [[5, 0, 20], [200, 255, 60]]], fire: [[[30, 0, 0], [255, 110, 0]], [[255, 90, 0], [40, 0, 0]], [[120, 0, 0], [255, 220, 90]]],
+  ice: [[[230, 245, 255], [30, 90, 160]], [[10, 40, 80], [210, 240, 255]]], forest: [[[10, 35, 20], [140, 220, 120]], [[40, 80, 30], [230, 240, 200]]], vaporwave: [[[40, 10, 70], [255, 120, 220]], [[20, 220, 230], [70, 10, 90]]],
+  luxury: [[[10, 10, 10], [230, 180, 70]], [[90, 15, 35], [240, 210, 150]]], night: [[[0, 0, 10], [120, 140, 255]], [[10, 10, 40], [230, 230, 255]]], candy: [[[255, 190, 220], [120, 40, 160]], [[150, 220, 255], [255, 80, 160]]] };
+const PAT = [[/\b(contour|line|lines|wave|waves|wavy|stripe|stripes|fingerprint|zebra|flow|flowing|ripple)/, 'contour'], [/\b(tunnel|ring|rings|circle|circles|portal|vortex tunnel|hypno)/, 'tunnel'],
+  [/\b(moir\w*|interference|grid|mesh|net|optical)/, 'moire'], [/\b(spiral|swirl|twist|vortex|whirl|galaxy)/, 'swirl'], [/\b(laser|club|rave|warehouse|crowd|strobe)/, 'club'], [/\b(watercolou?r|paint|wash)/, 'watercolor'],
+  [/\b(ink|drop)/, 'ink'], [/\b(graffiti|spray|street)/, 'graffiti'], [/\b(pixel|8.?bit|retro game)/, 'pixel'], [/\b(glitch|broken|vhs)/, 'glitch'], [/\b(smoke|fog|mist|cloud)/, 'smoke'],
+  [/\b(water|ocean wave|liquid|pool)/, 'water'], [/\b(bars|equali[sz]er|spectrum)/, 'spectrum'], [/\b(vinyl|record)/, 'vinyl'], [/\b(city|skyline|buildings)/, 'skyline'], [/\b(kaleido|mandala|mirror)/, 'kaleido']];
+const THEME_PAL = { sunset: 'sunset', ocean: 'ocean', neon: 'neon', fire: 'fire', ice: 'ocean', forest: 'aurora', vaporwave: 'candy', luxury: 'gold', night: 'ocean', candy: 'candy' };
+function understand(q) {
+  const t0 = q.toLowerCase(), words = t0.match(/[a-z]+/g) || [], said = [];
+  let mode = null; for (const [re, m] of PAT) if (re.test(t0)) { mode = m; break; }
+  if (!mode) mode = 'contour';
+  const cols = []; words.forEach((w) => { if (COLW[w] && !cols.some((c) => c.w === w)) cols.push({ w, c: COLW[w] }); });
+  const theme = Object.keys(THEMES).find((k) => words.includes(k) || (k === 'ice' && words.includes('icy')));
+  const still = /\b(static|one colou?r|single colou?r|no (colou?r )?change|keep the colou?rs?|don.?t change)/.test(t0);
+  let pairs;
+  if (/(black and white|monochrome|\bb ?& ?w\b)/.test(t0)) { pairs = [[[0, 0, 0], [235, 235, 235]], [[235, 235, 235], [0, 0, 0]]]; said.push('black and white'); }
+  else if (cols.length >= 2) {
+    const onBg = t0.match(/on (an? )?([a-z]+)( background)?/); let fg = cols[0].c, bg = cols[1].c;
+    if (onBg && COLW[onBg[2]]) { bg = COLW[onBg[2]]; const f = cols.find((c) => c.w !== onBg[2]); if (f) fg = f.c; }
+    pairs = [[bg, fg], [fg, bg]]; said.push(`${cols.find((c) => c.c === fg).w} on ${cols.find((c) => c.c === bg).w}`);
+    if (cols.length > 2) cols.slice(2).forEach((c) => pairs.push([bg, c.c]));
+  } else if (cols.length === 1) {
+    const light = /\b(light|bright|white background|pastel)/.test(t0), bg = light ? [240, 238, 232] : [0, 0, 0];
+    pairs = [[bg, cols[0].c], [cols[0].c, bg]]; said.push(`${cols[0].w} on ${light ? 'white' : 'black'}`);
+  } else if (theme) { pairs = THEMES[theme]; said.push(theme + ' colours'); }
+  const speed = /\b(slow|calm|chill|relax|soft|gentle|lazy|dreamy)/.test(t0) ? 0.55 : /\b(fast|hard|intense|crazy|wild|energetic|hyper|rave)/.test(t0) ? 1.6 : 1;
+  const th = /\b(thin|fine|delicate|hairline)/.test(t0) ? 0.55 : /\b(thick|bold|fat|heavy|chunky)/.test(t0) ? 1.5 : 1;
+  const de = /\b(dense|many|tight|busy|lots)/.test(t0) ? 0.7 : /\b(sparse|few|wide|minimal|simple)/.test(t0) ? 1.45 : 1;
+  if (speed !== 1) said.push(speed < 1 ? 'slow' : 'fast'); if (th !== 1) said.push(th < 1 ? 'thin' : 'thick'); if (de !== 1) said.push(de < 1 ? 'dense' : 'spacious');
+  const pal = theme ? THEME_PAL[theme] : null;
+  return { mode, cols: pairs || null, still: still || (pairs && pairs.length < 2), speed, thick: th, dens: de, pal, said, guessed: !PAT.some(([re]) => re.test(t0)) };
+}
+let mine = []; try { mine = JSON.parse(localStorage.getItem('dmix-myvis') || '[]'); } catch (e) {}
+const saveMine = () => { try { localStorage.setItem('dmix-myvis', JSON.stringify(mine.slice(0, 12))); } catch (e) {} };
+function describe(sp) {
+  const loop = LOOPS.includes(sp.mode);
+  return [NAMES[sp.mode] || sp.mode[0].toUpperCase() + sp.mode.slice(1), ...sp.said, loop ? (sp.still ? 'colours stay' : 'colours change every 4 bars') : ''].filter(Boolean).join(' · ');
+}
+function applyMine(v) {
+  const sp = v.spec;
+  if (PRO_MODES.includes(sp.mode) && !isPro()) { setMode(sp.mode); return; }
+  CUS = { cols: sp.cols, still: sp.still, speed: sp.speed, thick: sp.thick, dens: sp.dens, id: v.id }; LC.reset();
+  if (sp.pal) setPal(sp.pal, true);
+  setMode(sp.mode, true); renderMine();
+  $('vm-out').textContent = 'Now showing: ' + describe(sp) + (sp.guessed ? '. I did not catch a pattern word, so I picked Contour.' : '');
+}
+function renderMine() {
+  const el = $('vm-mine'); if (!el) return;
+  el.innerHTML = mine.length ? '<span class="vg-l">Mine</span>' + mine.map((v) => `<span class="vm-item"><button class="btn sm" type="button" data-mine="${v.id}" aria-pressed="${!!(CUS && CUS.id === v.id)}" title="${X.esc(v.q)}">${X.esc(v.q.length > 26 ? v.q.slice(0, 25) + '…' : v.q)}</button><button class="vm-x" type="button" data-mine-del="${v.id}" aria-label="Delete ${X.esc(v.q)}">×</button></span>`).join('') : '';
+}
+$('vis-make').addEventListener('submit', (e) => {
+  e.preventDefault(); const q = $('vm-q').value.trim().slice(0, 120); if (!q) { $('vm-q').focus(); return; }
+  const v = { id: 'v' + Date.now().toString(36), q, spec: understand(q) };
+  mine = [v, ...mine.filter((m) => m.q.toLowerCase() !== q.toLowerCase())].slice(0, 12); saveMine();
+  applyMine(v); $('vm-q').value = '';
+});
+$('vm-mine').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-mine-del]'), b = e.target.closest('[data-mine]');
+  if (d) { mine = mine.filter((m) => m.id !== d.dataset.mineDel); saveMine(); if (CUS && CUS.id === d.dataset.mineDel) { CUS = null; LC.reset(); } renderMine(); return; }
+  if (b) { const v = mine.find((m) => m.id === b.dataset.mine); if (v) applyMine(v); }
+});
+document.querySelectorAll('#vm-ideas button').forEach((b) => b.addEventListener('click', () => { $('vm-q').value = b.textContent; $('vis-make').requestSubmit(); }));
+renderMine();
 $('vl-trial').addEventListener('click', () => { if (X.startPro) X.startPro('trial'); });
 $('vl-plans').addEventListener('click', () => X.upsell && X.upsell('visuals'));
 $('vl-back').addEventListener('click', () => setMode('spectrum'));
 window.addEventListener('dmix-plan', () => { makeSprites(); if (P().pro && !isPro()) setPal('dmix', true); gate(); });
 setMode(mode);
 requestAnimationFrame(loop);
-X.visuals = { setMode, setPal, get mode() { return mode; }, get palette() { return cycle ? 'cycle' : palKey; } };
+X.visuals = { setMode, setPal, understand, get mode() { return mode; }, get palette() { return cycle ? 'cycle' : palKey; } };
 }
 }

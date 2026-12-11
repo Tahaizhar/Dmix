@@ -883,8 +883,8 @@ async function loadLib() {
 }
 function renderLib() {
   const L = $('list');
-  if (!lib.length) { L.innerHTML = '<p class="empty">No saved mixes yet. Load two songs, shape them, and press Save mix.</p>'; $('cur-mix').textContent = 'No mix open'; return; }
-  L.innerHTML = lib.map((m) => `<div class="item${m.id === curId ? ' cur' : ''}"><b>${esc(m.name)}</b><span>${esc(m.decks.map((x) => x.name || 'empty').join(' + '))}</span><span>Saved ${esc(when(m.savedAt))}</span><div class="row"><button class="btn sm" data-open="${esc(m.id)}">Open</button><button class="btn sm" data-del="${esc(m.id)}">Delete</button></div></div>`).join('');
+  if (!lib.length) { L.innerHTML = '<p class="empty">Nothing saved yet. Play any mix above, then press Save.</p>'; $('cur-mix').textContent = 'No mix open'; return; }
+  L.innerHTML = lib.map((m) => `<div class="item${m.id === curId ? ' cur' : ''}"><b>${esc(m.name)}</b><span>${esc(m.decks.map((x) => x.name || 'empty').join(' + '))}</span><div class="row"><button class="btn sm main" data-open="${esc(m.id)}">▶ Play</button><button class="btn sm" data-del="${esc(m.id)}" aria-label="Delete ${esc(m.name)}">Delete</button></div></div>`).join('');
   const cur = lib.find((m) => m.id === curId); $('cur-mix').textContent = cur ? 'Open: ' + cur.name : 'No mix open';
 }
 $('save-mix').addEventListener('click', async () => {
@@ -1055,19 +1055,37 @@ const STORIES = [
   { id: 'study', title: 'Late Study', line: 'Soft beats for long thoughts.', a: 'brick', b: 'velvet', vis: 'smoke', pal: 'dmix', art: ['#3a0d1a', '#c9a66b'] },
 ];
 $('stories').innerHTML = STORIES.map((s) => `<button type="button" class="story" data-story="${s.id}" style="--s1:${s.art[0]};--s2:${s.art[1]}"><span class="story-art" aria-hidden="true"></span><b>${s.title}</b><span>${s.line}</span><em>${DEMOS.find((p) => p.id === s.a).name} + ${DEMOS.find((p) => p.id === s.b).name}</em></button>`).join('');
-async function playStory(id) {
-  const s = STORIES.find((x) => x.id === id); if (!s) return;
+/* ready-made mixes for the Library: two songs that fit, a look, one tap */
+const READY = [
+  { id: 'warehouse', title: 'Warehouse Hours', line: 'Dark, steady techno for late nights.', a: 'night', b: 'nightcall', vis: 'contour', pal: 'dmix', art: ['#111', '#9a9a9a'] },
+  { id: 'sunday', title: 'Vocal House Sunday', line: 'Warm voices over a bouncy groove.', a: 'saytwice', b: 'groove', vis: 'tunnel', pal: 'candy', art: ['#5a1840', '#f0b0c8'] },
+  { id: 'machine', title: 'Machine Voices', line: 'Robot vocals meet a pounding kick.', a: 'voices', b: 'night', vis: 'club', pal: 'neon', art: ['#200a3a', '#00e5ff'] },
+  { id: 'strut', title: 'Disco Strut', line: 'Glitter, bass guitar and a big smile.', a: 'mirror', b: 'strut', vis: 'spectrum', pal: 'gold', art: ['#4a2a08', '#f0c75e'] },
+  { id: 'afro', title: 'Afro Sunset', line: 'Warm drums as the sky turns orange.', a: 'lagos', b: 'calor', vis: 'swirl', pal: 'sunset', art: ['#8a3a12', '#ffb060'] },
+  { id: 'rainy', title: 'Rainy Window', line: 'Slow, soft and calm. Good for reading.', a: 'rain', b: 'drift', vis: 'contour', pal: 'ocean', art: ['#0d2a3a', '#8ad0e8'] },
+  { id: 'garage', title: 'Garage Tuesday', line: 'Skippy beats with a London feel.', a: 'twostep', b: 'saytwice', vis: 'moire', pal: 'candy', art: ['#2a2a40', '#c8c8ff'] },
+  { id: 'bass', title: 'Bass Pressure', line: 'Heavy wobbles and trap drums.', a: 'wobble', b: 'trapdoor', vis: 'glitch', pal: 'fire', art: ['#3a0800', '#ff6a00'] },
+  { id: 'lift', title: 'Trance Lift', line: 'Fast, bright and full of energy.', a: 'sunrise', b: 'sprint', vis: 'tunnel', pal: 'aurora', art: ['#0a3a2a', '#80c8ff'] },
+  { id: 'jungle', title: 'Jungle Run', line: 'Racing breakbeats for a quick workout.', a: 'jungle', b: 'sprint', vis: 'waves', pal: 'fire', art: ['#2a1000', '#f0a23c'] },
+  { id: 'lofi', title: 'Lo-fi Bounce', line: 'Head-nod beats with a dusty feel.', a: 'brick', b: 'rain', vis: 'ink', pal: 'velvet', art: ['#3a0d1a', '#c9a66b'] },
+  { id: 'cloud', title: 'Cloud Float', line: 'No drums to rush you. Just drift.', a: 'velvet', b: 'drift', vis: 'watercolor', pal: 'aurora', art: ['#1a3a3a', '#d0f0e0'] },
+];
+async function playPair(s) {
   ensureCtx(); decks.forEach(pause);
-  document.querySelectorAll('.story').forEach((b) => b.classList.toggle('on', b.dataset.story === id));
+  document.querySelectorAll('[data-story],[data-ready]').forEach((b) => b.classList.toggle('on', b.dataset.story === s.id || b.dataset.ready === s.id));
   status(`Loading “${s.title}”…`);
   const auto = $('autosync').checked; $('autosync').checked = false;
   await loadDemo(decks[0], s.a); await loadDemo(decks[1], s.b);
   $('autosync').checked = auto;
   setInput($('xf'), 15); play(decks[0]); play(decks[1]); doSync(decks[1]);
   if (window.DMIX && window.DMIX.visuals) { window.DMIX.visuals.setMode(s.vis); window.DMIX.visuals.setPal(s.pal); }
-  setScreen('together');
+  closeDrawer(); setScreen('together'); $('mix-name').value = s.title;
   status(`“${s.title}” is playing. Slide Blend towards B to bring in ${DEMOS.find((p) => p.id === s.b).name}.`);
 }
+const playStory = (id) => { const s = STORIES.find((x) => x.id === id); if (s) playPair(s); };
+const pairCard = (s, attr) => `<button type="button" class="story" data-${attr}="${s.id}" style="--s1:${s.art[0]};--s2:${s.art[1]}"><span class="story-art" aria-hidden="true"></span><b>${s.title}</b><span>${s.line}</span><em>${DEMOS.find((p) => p.id === s.a).name} + ${DEMOS.find((p) => p.id === s.b).name}</em></button>`;
+$('ready').innerHTML = READY.map((s) => pairCard(s, 'ready')).join('');
+$('ready').addEventListener('click', (e) => { const b = e.target.closest('[data-ready]'); if (b) playPair(READY.find((x) => x.id === b.dataset.ready)); });
 $('stories').addEventListener('click', (e) => { const b = e.target.closest('[data-story]'); if (b) playStory(b.dataset.story); });
 
 

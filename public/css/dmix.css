@@ -606,3 +606,9 @@ h1,h2,.hero h1,.easy-h h2,.k-head h3,.pro-card h2{letter-spacing:-.02em}
 .k-pad.on{background:color-mix(in srgb,var(--c) 45%,var(--surf2));border-color:var(--c)}
 .k-pad.hit{animation:padhit .25s ease-out}
 @keyframes padhit{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 10px transparent}}
+
+.lib-more{margin-top:10px}.lib-more summary{cursor:pointer;color:var(--muted,#a99);font-size:13px}
+.vis-make{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}.vis-make input{flex:1 1 220px;min-width:0}
+.vm-ideas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vm-ideas button{all:unset;cursor:pointer;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px}.vm-ideas button:hover{border-color:var(--brass)}
+.vm-item{display:inline-flex;align-items:center}.vm-x{all:unset;cursor:pointer;padding:0 8px;opacity:.6;font-size:16px}.vm-x:hover{opacity:1}
+#vm-mine .btn[aria-pressed=true]{border-color:var(--brass)}

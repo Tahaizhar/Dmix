@@ -116,10 +116,15 @@
 <section class="card vis-card" aria-label="See Blend" id="visuals">
     <div class="dh"><h2>See Blend</h2><span class="small" id="vis-now">Play a song to start the visuals</span></div>
     <div class="vis-groups" id="vis-modes" role="tablist" aria-label="Visual style">
+      <div class="vg"><span class="vg-l">Loops</span><button class="btn sm" role="tab" data-vis="contour" aria-selected="false">Contour</button><button class="btn sm" role="tab" data-vis="tunnel" aria-selected="false">Tunnel</button><button class="btn sm" role="tab" data-vis="moire" aria-selected="false">Moiré</button><button class="btn sm" role="tab" data-vis="swirl" aria-selected="false">Swirl</button></div>
       <div class="vg"><span class="vg-l">Live art</span><button class="btn sm gm" role="tab" data-vis="genre" aria-selected="false"><span class="spark">✦</span> Genre Match</button><button class="btn sm" role="tab" data-vis="club" aria-selected="false">Techno Club</button><button class="btn sm" role="tab" data-vis="watercolor" aria-selected="false">Watercolor</button><button class="btn sm" role="tab" data-vis="ink" aria-selected="false">Ink</button><button class="btn sm" role="tab" data-vis="graffiti" aria-selected="false">Graffiti</button><button class="btn sm" role="tab" data-vis="pixel" aria-selected="false">Pixel</button><button class="btn sm" role="tab" data-vis="glitch" aria-selected="false">Glitch</button><button class="btn sm sig" role="tab" data-vis="oil" data-pro="1" aria-selected="false">Oil paint <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="glass" data-pro="1" aria-selected="false">Stained glass <b class="pro-tag">PRO</b></button></div>
       <div class="vg"><span class="vg-l">Classic</span><button class="btn sm" role="tab" data-vis="spectrum" aria-selected="false">Spectrum</button><button class="btn sm" role="tab" data-vis="radial" aria-selected="false">Radial</button><button class="btn sm" role="tab" data-vis="waves" aria-selected="false">Waves</button><button class="btn sm" role="tab" data-vis="water" aria-selected="false">Water</button><button class="btn sm" role="tab" data-vis="smoke" aria-selected="false">Smoke</button></div>
       <div class="vg"><span class="vg-l">Signature</span><button class="btn sm sig" role="tab" data-vis="vinyl" data-pro="1" aria-selected="false">Vinyl <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="dna" data-pro="1" aria-selected="false">Blend DNA <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="skyline" data-pro="1" aria-selected="false">Skyline <b class="pro-tag">PRO</b></button><button class="btn sm sig" role="tab" data-vis="kaleido" data-pro="1" aria-selected="false">Kaleido <b class="pro-tag">PRO</b></button></div>
     </div>
+    <form class="vis-make" id="vis-make" autocomplete="off"><label for="vm-q" class="vg-l">Make your own</label><input id="vm-q" type="text" maxlength="120" placeholder="Describe it, e.g. slow pink waves on black"><button class="btn sm main" type="submit">Create</button></form>
+    <div class="vm-ideas small" id="vm-ideas">Try: <button type="button">slow pink waves on black</button><button type="button">fast neon tunnel</button><button type="button">thin gold spiral on navy</button><button type="button">black and white rings</button></div>
+    <p class="small" id="vm-out" aria-live="polite"></p>
+    <div class="vg" id="vm-mine"></div>
     <div class="pals" id="vis-pals" role="group" aria-label="Colours"></div>
     <div class="legend3" id="vis-legend" aria-label="Colour key"><span><i data-band="low"></i>Lows · bass</span><span><i data-band="mid"></i>Mids · voices</span><span><i data-band="high"></i>Highs · sparkle</span></div>
     <div class="vis-stage" id="vis-stage">
@@ -213,21 +218,26 @@
     <label class="chk"><input type="checkbox" id="autodj" checked> Auto DJ: after each crossfade, load the next song on the free deck</label></div>
   </div>
       </section>
-      <section class="dpanel" data-panel="library" id="library" aria-label="My remix library" hidden>
-  <div class="card moments-card">
-    <div class="dh"><h2>Listen what moves you</h2><span class="small" id="moments-count"></span></div>
-    <p class="small">Tap <b>♥</b> while a song plays to keep the moment. Loop it, cut it or download it.</p>
-    <div id="moments"></div>
+      <section class="dpanel" data-panel="library" id="library" aria-label="Library" hidden>
+  <div class="card">
+    <div class="dh"><h2>Ready-made mixes</h2><span class="small">One tap to play</span></div>
+    <div class="stories" id="ready"></div>
   </div>
   <div class="card">
-    <div class="dh"><h2>My remix library</h2><span class="small" id="cur-mix">No mix open</span></div>
-    <div class="dbstats"><div><b id="db-mixes" class="num">0</b><span>mixes</span></div><div><b id="db-songs" class="num">0</b><span>songs</span></div><div><b id="db-pls" class="num">0</b><span>playlists</span></div><div><b id="db-exp" class="num">0</b><span>ML experiments</span></div><div><b id="db-mode" class="dbm">Connecting…</b><span>database</span></div></div>
+    <div class="dh"><h2>My mixes</h2><span class="small" id="cur-mix">No mix open</span></div>
     <div class="row">
-      <input type="text" id="mix-name" placeholder="Name your mix, e.g. Friday Warm-up" style="flex:1 1 240px" maxlength="60">
-      <button class="btn main" id="save-mix">Save mix</button>
+      <input type="text" id="mix-name" placeholder="Name this mix" style="flex:1 1 200px" maxlength="60" aria-label="Mix name">
+      <button class="btn main" id="save-mix">Save</button>
     </div>
-    <p class="small">Every mix keeps all its settings. Open it, swap a song, save again.</p>
     <div class="list" id="list"></div>
+    <details class="lib-more"><summary>Details</summary>
+      <div class="dbstats"><div><b id="db-mixes" class="num">0</b><span>mixes</span></div><div><b id="db-songs" class="num">0</b><span>songs</span></div><div><b id="db-pls" class="num">0</b><span>playlists</span></div><div><b id="db-exp" class="num">0</b><span>ML experiments</span></div><div><b id="db-mode" class="dbm">Connecting…</b><span>database</span></div></div>
+    </details>
+  </div>
+  <div class="card moments-card">
+    <div class="dh"><h2>Saved moments</h2><span class="small" id="moments-count"></span></div>
+    <p class="small">Tap <b>♥</b> while a song plays to keep the moment. Loop it, cut it or download it.</p>
+    <div id="moments"></div>
   </div>
       </section>
       <section class="dpanel" data-panel="know" id="know" aria-label="Know it" hidden>

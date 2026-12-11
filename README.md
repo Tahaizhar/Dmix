@@ -124,7 +124,7 @@ Open the folder in VS Code. **Terminal → Run Task** lists every command above 
 3. BPM is detected on load. With auto-sync on, the second deck matches the first and lines up on the beat.
 4. Shape each deck with **Low / Mid / High** (double-click a slider to reset) and blend with the **crossfader**.
 5. **Record mix**, then download it as WAV or WEBM, plus a credits file.
-6. Name the mix and **Save mix**. Open it later, load a different song on one deck to swap it, and save again.
+6. Name the mix and press **Save** in the Library. Or start from one of the 12 **Ready-made mixes** there. Open it later, load a different song on one deck to swap it, and save again.
 
 ## Screens
 
